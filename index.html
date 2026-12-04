@@ -3,38 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>นายายอาม New Year Fest 2027 | ระบบเสนอและโหวตธีมงานปีใหม่ รพ.นายายอาม</title>
+    <title>โหวตเสนอธีมงานปีใหม่ โรงพยาบาลนายายอาม 2570</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt & Inter -->
+    <!-- Google Fonts: Prompt & Sarabun -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti for celebrations -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body {
-            font-family: 'Prompt', 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fff5f7 0%, #fefce8 35%, #ecfeff 70%, #f5f3ff 100%);
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fefce8 35%, #ecfeff 70%, #f3e8ff 100%);
             color: #1e293b;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* Vibrant Colorful Glassmorphism (Light & Airy) */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 10px 30px -5px rgba(236, 72, 153, 0.08), 0 4px 12px -2px rgba(14, 165, 233, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 32px -6px rgba(236, 72, 153, 0.08), 0 4px 14px -2px rgba(6, 182, 212, 0.06);
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
             border: 1.5px solid rgba(226, 232, 240, 0.9);
             box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.06);
@@ -43,11 +42,9 @@
 
         .glass-card:hover {
             transform: translateY(-5px);
-            border-color: #f43f5e;
-            box-shadow: 0 16px 32px -8px rgba(244, 63, 94, 0.18), 0 8px 16px -6px rgba(168, 85, 247, 0.12);
+            box-shadow: 0 18px 34px -8px rgba(236, 72, 153, 0.16), 0 8px 18px -6px rgba(139, 92, 246, 0.12);
         }
 
-        /* Animated Rainbow Festive Gradient Text */
         .text-festive-gradient {
             background: linear-gradient(to right, #ec4899, #f97316, #eab308, #10b981, #06b6d4, #8b5cf6, #ec4899);
             background-size: 200% auto;
@@ -58,111 +55,134 @@
         }
 
         @keyframes shine {
-            to {
-                background-position: 200% center;
-            }
+            to { background-position: 200% center; }
         }
 
-        /* Playful Colorful Floating Blobs */
-        .bg-glow-1 {
-            position: fixed;
-            top: -12%;
-            left: -8%;
-            width: 45vw;
-            height: 45vw;
-            background: radial-gradient(circle, rgba(244, 63, 94, 0.16) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
+        .bg-blob-1 {
+            position: fixed; top: -12%; left: -8%; width: 45vw; height: 45vw;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.14) 0%, transparent 70%);
+            border-radius: 50%; z-index: -1; pointer-events: none;
         }
-        .bg-glow-2 {
-            position: fixed;
-            bottom: -12%;
-            right: -8%;
-            width: 48vw;
-            height: 48vw;
-            background: radial-gradient(circle, rgba(6, 182, 212, 0.16) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
+        .bg-blob-2 {
+            position: fixed; bottom: -12%; right: -8%; width: 48vw; height: 48vw;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, transparent 70%);
+            border-radius: 50%; z-index: -1; pointer-events: none;
         }
-        .bg-glow-3 {
-            position: fixed;
-            top: 35%;
-            right: 15%;
-            width: 35vw;
-            height: 35vw;
-            background: radial-gradient(circle, rgba(250, 204, 21, 0.16) 0%, transparent 70%);
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
+        .bg-blob-3 {
+            position: fixed; top: 35%; right: 12%; width: 35vw; height: 35vw;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.14) 0%, transparent 70%);
+            border-radius: 50%; z-index: -1; pointer-events: none;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(241, 245, 249, 0.8);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(to bottom, #f472b6, #a855f7);
-            border-radius: 4px;
-        }
-
-        /* Pulse badge */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.6); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(236, 72, 153, 0); }
-            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
-        }
-        .animate-pulse-festive {
-            animation: pulse-ring 2s infinite;
-        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.8); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #f472b6, #a855f7); border-radius: 4px; }
     </style>
 </head>
 <body class="antialiased selection:bg-pink-500 selection:text-white">
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
-    <div class="bg-glow-3"></div>
+    <div class="bg-blob-1"></div>
+    <div class="bg-blob-2"></div>
+    <div class="bg-blob-3"></div>
 
-    <!-- Toast Notification Container -->
+    <!-- Toast Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Winner Announcement Modal -->
-    <div id="winner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4">
-        <div class="bg-white border-4 border-pink-400 rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center relative overflow-hidden transform transition-all scale-95 opacity-0 shadow-2xl" id="winner-modal-content">
-            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 to-purple-500"></div>
-            <button onclick="closeWinnerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            
-            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-500 flex items-center justify-center shadow-lg shadow-pink-500/30 animate-bounce">
-                <i data-lucide="trophy" class="w-10 h-10 text-white"></i>
+    <!-- Outfit Image Lightbox Modal -->
+    <div id="image-modal" onclick="closeImageModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border-2 border-pink-200">
+            <div class="relative bg-slate-100 max-h-[65vh] overflow-hidden flex items-center justify-center">
+                <img id="modal-outfit-img" src="" alt="ตัวอย่างชุด" class="w-full h-full object-contain max-h-[65vh]">
+                <button onclick="closeImageModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
-            
-            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold tracking-wider uppercase mb-2">
-                🎉 ธีมงานปีใหม่ รพ.นายายอาม อย่างเป็นทางการ 🎉
-            </span>
-            <h2 id="winner-title" class="text-2xl sm:text-3xl font-extrabold text-festive-gradient mb-2">
-                กำลังโหลด...
-            </h2>
-            <p id="winner-stats" class="text-slate-600 text-sm mb-2">
-                ได้รับคะแนนโหวตสูงสุด
-            </p>
-            <p class="text-xs font-semibold text-teal-600 mb-5">
-                📅 พบกันวันศุกร์ที่ 25 ธันวาคม 2569 ณ อาคารอเนกประสงค์ รพ.นายายอาม
-            </p>
-
-            <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl p-4 mb-6 text-left border border-pink-100">
-                <p class="text-xs font-semibold text-slate-500 mb-2">ไอเดียที่ถูกรวมอยู่ในกลุ่มนี้:</p>
-                <div id="winner-keywords" class="flex flex-wrap gap-1.5"></div>
+            <div class="p-5">
+                <h3 id="modal-outfit-title" class="text-lg font-extrabold text-slate-800 mb-1">ชื่อธีม</h3>
+                <p id="modal-outfit-tip" class="text-sm text-slate-600">คำแนะนำการแต่งตัว</p>
             </div>
+        </div>
+    </div>
 
-            <button onclick="triggerCelebration(); closeWinnerModal();" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-orange-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-bold text-base shadow-lg shadow-pink-500/25 transition transform active:scale-95">
-                ชาวนายายอาม เตรียมตัวหาชุดกันเลย! 🥳
-            </button>
+    <!-- Admin PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-purple-200 text-center shadow-2xl">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-white shadow-md">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">เข้าสู่ระบบแอดมิน (คณะกรรมการ)</h3>
+            <p class="text-xs text-slate-500 mb-4">กรุณากรอกรหัส PIN 4 หลัก เพื่อดูรายชื่อผู้เสนอ-กลุ่มงาน และจัดการข้อมูล</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <input type="password" id="admin-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
+                    class="w-full text-center tracking-[0.5em] text-2xl font-bold px-4 py-3 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
+                <div class="flex gap-2">
+                    <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-medium transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-sm shadow-md transition">
+                        เข้าสู่ระบบ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Admin PIN Modal -->
+    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-purple-200 text-center shadow-2xl">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md">
+                <i data-lucide="key-round" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">เปลี่ยนรหัสผ่านแอดมิน (PIN)</h3>
+            <p class="text-xs text-slate-500 mb-4">กำหนดรหัส PIN ตัวเลข 4 หลักใหม่สำหรับเข้าหน้าแอดมิน (มีผลทันทีทุกเครื่อง)</p>
+            <form onsubmit="saveNewAdminPin(event)" class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">รหัส PIN ใหม่ (ตัวเลข 4 หลัก)</label>
+                    <input type="password" id="new-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
+                        class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-2.5 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ยืนยันรหัส PIN ใหม่อีกครั้ง</label>
+                    <input type="password" id="confirm-new-pin-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" required
+                        class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-2.5 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeChangePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-medium transition">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow-md transition">
+                        บันทึกรหัสใหม่
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Group / Custom Image Modal (Admin Only) -->
+    <div id="edit-group-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-2xl">
+            <h3 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
+                <i data-lucide="image-plus" class="w-5 h-5 text-pink-500"></i> แก้ไขชื่อธีมและรูปตัวอย่างชุด
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">แอดมินสามารถเปลี่ยนชื่อกลุ่มธีม หรือวางลิงก์รูปภาพตัวอย่างชุดใหม่ได้</p>
+            <form onsubmit="saveGroupEdit(event)" class="space-y-3.5">
+                <input type="hidden" id="edit-group-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อกลุ่มธีม</label>
+                    <input type="text" id="edit-group-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ลิงก์รูปภาพตัวอย่างชุด (Image URL)</label>
+                    <input type="url" id="edit-group-image" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">คำแนะนำการแต่งตัว</label>
+                    <input type="text" id="edit-group-tip" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeEditGroupModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">ยกเลิก</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-bold shadow">บันทึกการแก้ไข</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -172,129 +192,127 @@
             <h3 id="confirm-title" class="text-lg font-bold text-slate-800 mb-2">ยืนยันการทำรายการ</h3>
             <p id="confirm-message" class="text-slate-600 text-sm mb-6">คุณแน่ใจหรือไม่?</p>
             <div class="flex justify-end gap-3">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition">
-                    ยกเลิก
-                </button>
-                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition">
-                    ยืนยัน
-                </button>
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">ยกเลิก</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold">ยืนยัน</button>
             </div>
-        </div>
-    </div>
-
-    <!-- Admin PIN Authentication Modal -->
-    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-purple-200 text-center shadow-2xl">
-            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white shadow-md">
-                <i data-lucide="lock" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800 mb-1">เข้าสู่โหมดคณะกรรมการจัดงาน</h3>
-            <p class="text-xs text-slate-500 mb-4">กรุณากรอกรหัส PIN เพื่อควบคุมรอบการโหวต (รหัสเริ่มต้น: <span class="text-pink-600 font-mono font-bold">1234</span>)</p>
-            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
-                <input type="password" id="admin-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" required
-                    class="w-full text-center tracking-[0.5em] text-2xl font-bold px-4 py-3 rounded-xl bg-slate-50 border-2 border-purple-200 text-purple-700 focus:outline-none focus:border-pink-500">
-                <div class="flex gap-2">
-                    <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-medium transition">
-                        ยกเลิก
-                    </button>
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-sm shadow-md transition">
-                        ปลดล็อก
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
     <!-- Main Container -->
-    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
-        
-        <!-- Top Admin / Organizer Control Bar (Collapsible) -->
+    <div class="max-w-6xl mx-auto px-4 py-6 sm:py-9">
+
+        <!-- Top Bar: Connection Status + Share + Admin -->
         <div class="mb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 glass-panel px-4 py-2.5 rounded-2xl">
-                <div class="flex items-center gap-2 text-xs sm:text-sm text-teal-700 font-semibold">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-teal-700">
                     <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span id="connection-status">กำลังเชื่อมต่อฐานข้อมูลออนไลน์...</span>
+                    <span id="connection-status">กำลังเตรียมระบบ...</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <!-- Share / Copy Link Button -->
                     <button onclick="copyShareLink()" class="flex items-center gap-1.5 text-xs sm:text-sm bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white px-3.5 py-1.5 rounded-xl font-semibold shadow-sm transition active:scale-95">
                         <i data-lucide="share-2" class="w-4 h-4"></i>
-                        <span>แชร์ลิงก์ให้เพื่อนโหวต</span>
+                        <span>แชร์ลิงก์โหวต</span>
                     </button>
-                    <!-- Admin Toggle Button -->
                     <button onclick="handleAdminButtonClick()" class="flex items-center gap-1.5 text-xs sm:text-sm bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold px-3.5 py-1.5 rounded-xl transition">
                         <i id="admin-lock-icon" data-lucide="lock" class="w-4 h-4 text-purple-600"></i>
-                        <span>ผู้จัดงาน (Admin)</span>
-                        <i id="admin-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+                        <span>สำหรับแอดมิน</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Collapsible Admin Drawer -->
-            <div id="admin-panel" class="hidden mt-2 glass-panel rounded-2xl p-4 sm:p-5 border-2 border-purple-200 transition-all space-y-4">
+            <!-- ========================================================= -->
+            <!-- ADMIN PANEL (ONLY VISIBLE WHEN UNLOCKED WITH PIN)         -->
+            <!-- ========================================================= -->
+            <div id="admin-panel" class="hidden mt-3 glass-panel rounded-3xl p-5 sm:p-6 border-2 border-purple-300 space-y-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
                     <div>
-                        <h3 class="text-sm font-bold text-purple-700 flex items-center gap-1.5">
-                            <i data-lucide="sliders" class="w-4 h-4"></i> สลับรอบกิจกรรม (ซิงก์ทุกเครื่องทันที)
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">เมื่อเปลี่ยนรอบ หน้าจอของบุคลากรทุกคนที่เปิดลิงก์จะเปลี่ยนตามอัตโนมัติ</p>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-purple-600 text-white text-xs font-bold">ADMIN MODE</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">แผงควบคุมคณะกรรมการจัดงาน รพ.นายายอาม</h3>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">หน้านี้แสดงรายชื่อ-กลุ่มงานของผู้เสนอทั้งหมด (บุคคลทั่วไปมองไม่เห็น)</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button id="btn-phase-1" onclick="setSurveyPhase(1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-                            <i data-lucide="lightbulb" class="w-4 h-4"></i> รอบที่ 1: เสนอ + จัดกลุ่ม
+                        <button id="btn-toggle-status" onclick="toggleSubmissionLock()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow transition flex items-center gap-1.5">
+                            <i data-lucide="trophy" class="w-4 h-4"></i>
+                            <span id="btn-toggle-status-text">ปิดรับข้อเสนอ & ประกาศผล Top 5</span>
                         </button>
-                        <button id="btn-phase-2" onclick="setSurveyPhase(2)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-                            <i data-lucide="vote" class="w-4 h-4"></i> รอบที่ 2: โหวตตัดสิน Top 5
+                        <button onclick="openChangePinModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-100 hover:bg-indigo-200 text-indigo-800 transition flex items-center gap-1.5">
+                            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+                            <span>เปลี่ยนรหัสผ่าน PIN</span>
+                        </button>
+                        <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition">
+                            ล็อกหน้าแอดมิน
                         </button>
                     </div>
                 </div>
 
-                <!-- Timer Control Row -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-                    <div class="text-xs text-slate-600">
-                        <span class="font-bold text-pink-600">ตั้งเวลานับถอยหลังรอบปัจจุบัน:</span> เลือกระยะเวลาที่ต้องการเปิดรับโหวต
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="setDurationHours(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-pink-100 hover:text-pink-700 text-xs font-medium text-slate-700 transition">1 ชั่วโมง</button>
-                        <button onclick="setDurationHours(24)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-pink-100 hover:text-pink-700 text-xs font-medium text-slate-700 transition">1 วัน (24 ชม.)</button>
-                        <button onclick="setDurationHours(48)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-pink-100 hover:text-pink-700 text-xs font-medium text-slate-700 transition">2 วัน (48 ชม.)</button>
-                    </div>
-                </div>
-
+                <!-- Quick Admin Tools -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                    <button onclick="seedMockData()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-semibold transition">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i> เติมข้อมูลตัวอย่าง (6 กลุ่ม)
+                    <button onclick="exportSubmissionsCSV()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดรายชื่อ (Excel/CSV)
                     </button>
-                    <button onclick="resetLocalVote()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-semibold transition">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> รีเซ็ตสิทธิ์โหวตเครื่องนี้
+                    <button onclick="seedMockData()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-xs font-bold transition">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> เติมข้อมูลตัวอย่างทดสอบ
                     </button>
-                    <button onclick="announceWinner()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-semibold transition">
-                        <i data-lucide="trophy" class="w-4 h-4"></i> ประกาศผลผู้ชนะ!
+                    <button onclick="resetMyLocalSubmission()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> รีเซ็ตสิทธิ์ส่งของเครื่องนี้
                     </button>
-                    <button onclick="confirmClearAllData()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-semibold transition">
+                    <button onclick="confirmClearAllData()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold transition">
                         <i data-lucide="trash-2" class="w-4 h-4"></i> ล้างข้อมูลทั้งหมด
                     </button>
+                </div>
+
+                <!-- Confidential Proposer & Department Table (Admin Only) -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <div class="p-4 bg-purple-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-sm font-bold text-purple-900 flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+                                รายชื่อเจ้าหน้าที่และกลุ่มงานที่ส่งข้อเสนอ (<span id="admin-sub-count">0</span> คน)
+                            </h4>
+                            <p class="text-[11px] text-slate-500">ตรวจสอบความซ้ำซ้อนและกลุ่มงานของบุคลากรแต่ละท่าน</p>
+                        </div>
+                        <input type="text" id="admin-search-input" oninput="renderAdminTable()" placeholder="ค้นหาชื่อ, กลุ่มงาน หรือชื่อธีม..."
+                            class="px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-xs w-full sm:w-64 focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div class="overflow-x-auto max-h-80">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">#</th>
+                                    <th class="py-2.5 px-3 font-bold">ชื่อ-นามสกุล</th>
+                                    <th class="py-2.5 px-3 font-bold">กลุ่มงาน</th>
+                                    <th class="py-2.5 px-3 font-bold">ธีมที่เสนอ</th>
+                                    <th class="py-2.5 px-3 font-bold">กลุ่มธีม (AI จัดให้)</th>
+                                    <th class="py-2.5 px-3 font-bold">เวลาที่ส่ง</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-submissions-tbody" class="divide-y divide-slate-100">
+                                <!-- Rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Hero Header (Nayaiam Hospital Colorful Edition) -->
-        <header class="text-center mb-8 sm:mb-10">
-            <!-- Hospital Organization Badge -->
+        <!-- ========================================================= -->
+        <!-- HERO HEADER (NAYAIAM HOSPITAL NEW YEAR 2570)              -->
+        <!-- ========================================================= -->
+        <header class="text-center mb-8">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 text-white text-xs sm:text-sm font-bold shadow-md mb-4">
                 <span>🏥 โรงพยาบาลนายายอาม • NAYAIAM HOSPITAL 🎊</span>
             </div>
 
-            <!-- Creative Survey Title -->
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-2 leading-tight">
-                <span class="text-festive-gradient">นายายอาม New Year Fest 2027</span>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3 leading-tight">
+                <span class="text-festive-gradient">โหวตเสนอธีมงานปีใหม่</span><br class="sm:hidden">
+                <span class="text-slate-800"> โรงพยาบาลนายายอาม</span>
             </h1>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mb-3">
-                ✨ ศึกชิงบัลลังก์ธีมปาร์ตี้แห่งปี! ✨
-            </h2>
 
-            <!-- Event Date & Venue Pill -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-5 py-2.5 rounded-2xl bg-white/90 border-2 border-amber-300 shadow-sm text-xs sm:text-sm font-bold text-slate-700 mb-4">
+            <!-- Event Date & Venue Info -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-5 py-2.5 rounded-2xl bg-white/95 border-2 border-amber-300 shadow-sm text-xs sm:text-sm font-bold text-slate-700 mb-4">
                 <span class="flex items-center gap-1.5 text-pink-600">
                     <i data-lucide="calendar-heart" class="w-4 h-4"></i> วันศุกร์ที่ 25 ธันวาคม 2569
                 </span>
@@ -304,158 +322,200 @@
                 </span>
             </div>
 
-            <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-                รวมพลังบุคลากรสายปาร์ตี้! ชาว รพ.นายายอาม อยากแต่งตัวแนวไหน เสนอไอเดียเข้ามาได้เลย ระบบ AI จะช่วยจัดกลุ่มธีมที่คล้ายกันให้อัตโนมัติ ก่อนคัดเลือก 5 อันดับสูงสุดมาโหวตตัดสิน!
-            </p>
+            <!-- Rules Summary Box -->
+            <div class="max-w-3xl mx-auto glass-panel rounded-2xl p-4 border border-pink-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <p>
+                    ✨ <strong>กติกา:</strong> เจ้าหน้าที่ทุกคนส่งธีมที่อยากแต่งตัวได้ <span class="text-pink-600 font-bold underline">คนละ 1 ความคิดเห็น</span> (ข้อมูลชื่อและกลุ่มงานจะแสดงเฉพาะแอดมินเท่านั้น)
+                </p>
+                <p>
+                    👗 <strong>การแต่งกายวันงาน:</strong> เจ้าหน้าที่สามารถเลือกแต่งตัวได้ตามธีมที่มีผู้เสนอ/คะแนนโหวตสูงสุด <span class="text-purple-700 font-bold">5 อันดับแรก (Top 5)</span> แต่งแบบไหนก็ได้ตามสไตล์คุณ!
+                </p>
+            </div>
 
-            <!-- Phase Indicator & Countdown Banner -->
-            <div class="mt-6 inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 glass-panel px-5 py-3 rounded-2xl border-2 border-pink-200">
-                <div class="flex items-center gap-2.5">
-                    <span id="phase-badge" class="px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold shadow-sm">
-                        รอบที่ 1 / 2
+            <!-- Deadline Countdown Banner -->
+            <div class="mt-5 inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-5 glass-panel px-5 py-3 rounded-2xl border-2 border-cyan-200">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+                    <span id="status-badge" class="px-3 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold shadow-sm">
+                        เปิดรับข้อเสนอ
                     </span>
-                    <span id="phase-title-banner" class="text-sm font-bold text-slate-800">
-                        เปิดเสนอไอเดียอิสระ & จัดกลุ่มอัตโนมัติ
-                    </span>
+                    <span>ปิดรับข้อเสนอวันที่ <strong>11 ธ.ค. 2569</strong></span>
                 </div>
                 <div class="hidden sm:block w-px h-5 bg-slate-200"></div>
                 <div class="flex items-center gap-2 text-xs sm:text-sm text-orange-600 font-mono font-bold">
                     <i data-lucide="clock" class="w-4 h-4"></i>
                     <span>เหลือเวลา:</span>
                     <span id="countdown-display" class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-300">
-                        1 วัน 23:59:59
+                        กำลังคำนวณ...
                     </span>
                 </div>
             </div>
         </header>
 
         <!-- ========================================================= -->
-        <!-- PHASE 1: IDEATION & SMART AUTO-GROUPING                   -->
+        <!-- OFFICIAL TOP 5 ANNOUNCEMENT BANNER (WHEN CLOSED)          -->
         <!-- ========================================================= -->
-        <section id="phase-1-view" class="space-y-8">
-            
-            <!-- Submission Form Card -->
-            <div class="glass-panel rounded-3xl p-5 sm:p-8 border-2 border-cyan-200 relative overflow-hidden">
+        <section id="closed-announcement-banner" class="hidden mb-8 glass-panel rounded-3xl p-6 sm:p-8 border-4 border-amber-400 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 to-purple-500"></div>
+            <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
+                🎉 ปิดรับข้อเสนอเรียบร้อยแล้ว • ประกาศผลอย่างเป็นทางการ 🎉
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-festive-gradient mb-2">
+                5 ธีมแต่งตัวงานปีใหม่ โรงพยาบาลนายายอาม
+            </h2>
+            <p class="text-sm text-slate-600 max-w-2xl mx-auto">
+                เจ้าหน้าที่ทุกท่านสามารถเลือกแต่งตัวตามธีมใดก็ได้ใน <strong>5 อันดับยอดนิยมด้านล่างนี้</strong> แล้วพบกันในวันศุกร์ที่ 25 ธันวาคม 2569 ณ อาคารอเนกประสงค์!
+            </p>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PROPOSAL SUBMISSION FORM (1 PERSON = 1 OPINION)           -->
+        <!-- ========================================================= -->
+        <section id="submission-section" class="mb-10">
+            <!-- Form Card (Shown when user hasn't submitted yet and deadline not passed) -->
+            <div id="idea-form-card" class="glass-panel rounded-3xl p-5 sm:p-8 border-2 border-pink-200 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 to-cyan-500"></div>
-                
-                <div class="flex items-center gap-3 mb-5">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-orange-400 to-amber-400 flex items-center justify-center shadow-md">
-                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-800">เสนอธีมงานปีใหม่ รพ.นายายอาม ที่คุณอยากแต่ง</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">พิมพ์สั้นๆ ได้เลย เช่น "ชุดนอนไม่ได้นอน (เวรดึก)", "ย้อนยุค 90s", "ซูเปอร์ฮีโร่กู้ชีพ", "คัลเลอร์ฟูลคาร์นิวัล"</p>
+
+                <div class="flex items-start sm:items-center justify-between gap-3 mb-5 flex-wrap">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-500 via-orange-400 to-amber-400 flex items-center justify-center shadow-md shrink-0">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">ส่งความคิดเห็นเสนอธีมแต่งตัว (1 คน / 1 สิทธิ์)</h2>
+                            <p class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                                <i data-lucide="eye-off" class="w-3.5 h-3.5 text-purple-500"></i>
+                                <span>ชื่อ-นามสกุล และกลุ่มงาน จะถูกเก็บเป็นความลับ (เห็นได้เฉพาะแอดมิน)</span>
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <form id="idea-form" onsubmit="handleIdeaSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+                <form id="idea-form" onsubmit="handleIdeaSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Full Name -->
                     <div class="md:col-span-4">
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-1">ชื่อเล่น / แผนก-ตึก (ไม่บังคับ)</label>
-                        <input type="text" id="proposer-name" placeholder="เช่น พี่นุ่น (ER) / บีม (เภสัช)" maxlength="30"
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            ชื่อ - นามสกุล <span class="text-rose-500">*</span>
+                            <span class="text-[10px] font-normal text-purple-600">(เห็นเฉพาะแอดมิน)</span>
+                        </label>
+                        <input type="text" id="proposer-fullname" required placeholder="ระบุชื่อ-นามสกุลจริง" maxlength="60"
                             class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-pink-400 focus:bg-white transition text-sm">
                     </div>
-                    <div class="md:col-span-5">
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5 ml-1">ชื่อธีมที่อยากเสนอ <span class="text-rose-500">*</span></label>
-                        <input type="text" id="theme-input" required placeholder="พิมพ์ชื่อธีมงานปีใหม่..." maxlength="50"
+
+                    <!-- Department / Workgroup -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            กลุ่มงาน <span class="text-rose-500">*</span>
+                            <span class="text-[10px] font-normal text-purple-600">(เห็นเฉพาะแอดมิน)</span>
+                        </label>
+                        <select id="proposer-department" onchange="toggleOtherDeptInput()" required
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-800 focus:outline-none focus:border-purple-400 focus:bg-white transition text-sm">
+                            <option value="" disabled selected>-- เลือกกลุ่มงานของคุณ --</option>
+                            <option value="กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)">กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)</option>
+                            <option value="กลุ่มงานการพยาบาลผู้ป่วยใน (IPD)">กลุ่มงานการพยาบาลผู้ป่วยใน (IPD)</option>
+                            <option value="กลุ่มงานอุบัติเหตุและฉุกเฉิน (ER)">กลุ่มงานอุบัติเหตุและฉุกเฉิน (ER)</option>
+                            <option value="กลุ่มงานการพยาบาลห้องคลอด/ผ่าตัด">กลุ่มงานการพยาบาลห้องคลอด/ผ่าตัด</option>
+                            <option value="กลุ่มงานการแพทย์">กลุ่มงานการแพทย์</option>
+                            <option value="กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค">กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค</option>
+                            <option value="กลุ่มงานเทคนิคการแพทย์ (LAB)">กลุ่มงานเทคนิคการแพทย์ (LAB)</option>
+                            <option value="กลุ่มงานรังสีวิทยา (X-Ray)">กลุ่มงานรังสีวิทยา (X-Ray)</option>
+                            <option value="กลุ่มงานทันตกรรม">กลุ่มงานทันตกรรม</option>
+                            <option value="กลุ่มงานเวชปฏิบัติครอบครัวและชุมชน">กลุ่มงานเวชปฏิบัติครอบครัวและชุมชน</option>
+                            <option value="กลุ่มงานบริการด้านปฐมภูมิและองค์รวม">กลุ่มงานบริการด้านปฐมภูมิและองค์รวม</option>
+                            <option value="กลุ่มงานการแพทย์แผนไทยและกายภาพบำบัด">กลุ่มงานการแพทย์แผนไทยและกายภาพบำบัด</option>
+                            <option value="กลุ่มงานโภชนศาสตร์">กลุ่มงานโภชนศาสตร์</option>
+                            <option value="กลุ่มงานประกันสุขภาพ ยุทธศาสตร์และสารสนเทศ">กลุ่มงานประกันสุขภาพ ยุทธศาสตร์และสารสนเทศ</option>
+                            <option value="กลุ่มงานบริหารทั่วไป">กลุ่มงานบริหารทั่วไป</option>
+                            <option value="อื่นๆ">อื่นๆ (โปรดระบุ...)</option>
+                        </select>
+                        <input type="text" id="proposer-department-other" placeholder="ระบุชื่อกลุ่มงาน / แผนก..." maxlength="50"
+                            class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-purple-300 text-slate-800 text-sm focus:outline-none focus:border-pink-400">
+                    </div>
+
+                    <!-- Theme Proposal -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                            ธีมที่อยากแต่งตัวร่วมงาน <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="theme-input" required placeholder="เช่น ชุดนอนไม่ได้นอน, ย้อนยุค 90s, คัลเลอร์ฟูล..." maxlength="50"
                             class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:bg-white transition text-sm">
                     </div>
-                    <div class="md:col-span-3 flex items-end">
+
+                    <div class="md:col-span-12 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                        <p class="text-xs text-slate-500">
+                            💡 เมื่อกดส่ง ระบบ AI จะจัดรวมธีมที่คล้ายกันเข้ากลุ่มเดียวกัน และค้นหารูปตัวอย่างการแต่งตัวให้อัตโนมัติ
+                        </p>
                         <button type="submit" id="submit-idea-btn"
-                            class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-pink-500 via-orange-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition transform active:scale-95 flex items-center justify-center gap-2">
+                            class="w-full sm:w-auto py-3 px-7 rounded-xl bg-gradient-to-r from-pink-500 via-orange-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition transform active:scale-95 flex items-center justify-center gap-2 shrink-0">
                             <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>ส่งไอเดีย + จัดกลุ่ม</span>
+                            <span>ส่งข้อเสนอธีม</span>
                         </button>
                     </div>
                 </form>
-
-                <!-- AI Grouping Feedback Banner -->
-                <div id="ai-grouping-feedback" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-start gap-3">
-                    <i data-lucide="bot" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
-                    <div class="text-xs sm:text-sm text-emerald-900 font-medium" id="ai-feedback-text"></div>
-                </div>
             </div>
 
-            <!-- Live Auto-Grouped Clusters Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <i data-lucide="layers" class="w-5 h-5 text-pink-500"></i>
-                        กลุ่มธีมที่ชาวนายายอามรวบรวมได้ (<span id="total-groups-count" class="text-pink-600">0</span> กลุ่ม)
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-600">
-                        5 อันดับที่มีผู้เสนอและกดหัวใจสนับสนุนมากที่สุด จะได้เข้าสู่ <span class="text-purple-600 font-bold">รอบที่ 2 (Final Vote)</span>
-                    </p>
+            <!-- Already Submitted Confirmation Card (Shown after user submits their 1 opinion) -->
+            <div id="already-submitted-card" class="hidden glass-panel rounded-3xl p-6 border-2 border-emerald-300 bg-gradient-to-r from-emerald-50/90 to-teal-50/90">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shrink-0">
+                            <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-200 text-emerald-900 text-[11px] font-bold mb-1">
+                                บันทึกสิทธิ์ของคุณเรียบร้อยแล้ว (1 คน / 1 ความคิดเห็น)
+                            </span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">
+                                ขอบคุณที่ร่วมเสนอธีมงานปีใหม่ โรงพยาบาลนายายอาม!
+                            </h3>
+                            <p id="my-submitted-summary" class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                ข้อเสนอของคุณถูกจัดเข้ากลุ่มธีมเรียบร้อยแล้ว สามารถกดหัวใจโหวตสนับสนุนธีมที่ชอบด้านล่างได้อีก 1 เสียง!
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <div class="text-xs font-semibold text-slate-600 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
-                    ไอเดียทั้งหมด: <span id="total-ideas-count" class="text-pink-600 font-extrabold text-sm">0</span> รายการ
-                </div>
-            </div>
-
-            <!-- Clusters Grid -->
-            <div id="groups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- Group cards will be rendered here -->
-            </div>
-
-            <!-- Empty State for Phase 1 -->
-            <div id="empty-state-phase1" class="hidden glass-panel rounded-3xl p-10 text-center border-2 border-dashed border-pink-200">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-pink-100 flex items-center justify-center text-pink-500">
-                    <i data-lucide="party-popper" class="w-8 h-8"></i>
-                </div>
-                <h4 class="text-lg font-bold text-slate-800 mb-1">ยังไม่มีธีมที่ถูกเสนอเข้ามา</h4>
-                <p class="text-sm text-slate-500 mb-5">เป็นคนแรกของ รพ.นายายอาม ที่เสนอไอเดียธีมงานปีใหม่ หรือกดปุ่มด้านล่างเพื่อโหลดตัวอย่าง</p>
-                <button onclick="seedMockData()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white text-sm font-bold shadow-md transition inline-flex items-center gap-2">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> โหลดข้อมูลตัวอย่าง 6 กลุ่ม
-                </button>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- PHASE 2: FINAL VOTE (TOP 5)                               -->
+        <!-- PUBLIC THEMES GALLERY (ANONYMIZED + OUTFIT PHOTOS)        -->
         <!-- ========================================================= -->
-        <section id="phase-2-view" class="hidden space-y-6">
-            <div class="glass-panel rounded-3xl p-5 sm:p-7 border-2 border-amber-300 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-500"></div>
+        <section class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-extrabold mb-2">
-                        🔥 FINAL ROUND : โหวตตัดสินรอบสุดท้าย
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">เลือกธีมที่ใช่ที่สุดสำหรับชาว รพ.นายายอาม 1 ธีม!</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                        คัดเลือกจาก 5 กลุ่มที่ได้รับความนิยมสูงสุดในรอบแรก (1 คน โหวตได้ 1 สิทธิ์)
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="shirt" class="w-6 h-6 text-pink-500"></i>
+                        <span>ผลจัดกลุ่มธีม & ตัวอย่างการแต่งตัว (<span id="total-groups-count" class="text-pink-600">0</span> กลุ่ม)</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                        กลุ่มที่มีคะแนนสูงสุด <strong class="text-amber-600">อันดับ 1 - 5</strong> จะได้รับคัดเลือกเป็นธีมแต่งตัวประจำงาน (กดที่รูปเพื่อขยายดูตัวอย่างชุดได้)
                     </p>
                 </div>
-                <div class="bg-gradient-to-br from-pink-50 to-amber-50 px-5 py-3 rounded-2xl border-2 border-pink-200 text-center shrink-0">
-                    <div class="text-xs font-semibold text-slate-500">คะแนนโหวตรอบตัดสินรวม</div>
-                    <div id="total-final-votes" class="text-2xl sm:text-3xl font-extrabold text-pink-600">0</div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <span class="text-xs font-semibold text-slate-600 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
+                        ผู้ร่วมเสนอทั้งหมด: <strong id="total-proposers-count" class="text-pink-600 text-sm">0</strong> คน
+                    </span>
                 </div>
             </div>
 
-            <!-- Voted Status Banner -->
-            <div id="already-voted-banner" class="hidden p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-indigo-500 flex items-center justify-center text-white shrink-0 shadow-sm">
-                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-indigo-950">คุณได้ใช้สิทธิ์โหวตในรอบตัดสินเรียบร้อยแล้ว!</p>
-                        <p id="user-voted-theme-name" class="text-xs font-semibold text-indigo-700">ธีมที่คุณเลือก: -</p>
-                    </div>
-                </div>
-                <button onclick="resetLocalVote()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
-                    (สำหรับทดสอบ: รีเซ็ตสิทธิ์โหวตเครื่องนี้)
-                </button>
+            <!-- Theme Cards Grid -->
+            <div id="groups-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cards rendered by JS -->
             </div>
 
-            <!-- Top 5 Voting Cards Container -->
-            <div id="top5-voting-list" class="space-y-4">
-                <!-- Top 5 voting cards rendered here -->
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden glass-panel rounded-3xl p-10 text-center border-2 border-dashed border-pink-200">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-pink-100 flex items-center justify-center text-pink-500">
+                    <i data-lucide="party-popper" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mb-1">ยังไม่มีข้อมูลธีมในระบบ</h4>
+                <p class="text-sm text-slate-500">เชิญเจ้าหน้าที่ รพ.นายายอาม ส่งข้อเสนอธีมแรกด้านบนได้เลย!</p>
             </div>
         </section>
 
         <!-- Footer -->
         <footer class="mt-14 pt-6 border-t border-slate-200/80 text-center text-xs text-slate-500">
-            <p class="font-semibold text-slate-600">🏥 งานเลี้ยงส่งท้ายปีเก่าต้อนรับปีใหม่ 2570 • โรงพยาบาลนายายอาม</p>
-            <p class="mt-1">วันศุกร์ที่ 25 ธันวาคม 2569 ณ อาคารอเนกประสงค์ โรงพยาบาลนายายอาม</p>
+            <p class="font-bold text-slate-700">🏥 งานเลี้ยงส่งท้ายปีเก่าต้อนรับปีใหม่ 2570 • โรงพยาบาลนายายอาม</p>
+            <p class="mt-1">จัดงานวันศุกร์ที่ 25 ธันวาคม 2569 ณ อาคารอเนกประสงค์ | ปิดรับข้อเสนอธีมวันที่ 11 ธันวาคม 2569</p>
         </footer>
     </div>
 
@@ -465,84 +525,123 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // ==========================================
-        // 1. GLOBAL STATE & CONFIGURATION
-        // ==========================================
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nayaiam-ny-fest-2027';
+        // =========================================================================
+        // 1. ตั้งค่าระบบ (เชื่อมต่อฐานข้อมูลออนไลน์ Firebase โปรเจกต์ nayaiam-party เรียบร้อยแล้ว)
+        // =========================================================================
+        const CUSTOM_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyC45kEZG6OLAsT3wQD35QGUBjsHdHoarJ0",
+            authDomain: "nayaiam-party.firebaseapp.com",
+            projectId: "nayaiam-party",
+            storageBucket: "nayaiam-party.firebasestorage.app",
+            messagingSenderId: "188863007251",
+            appId: "1:188863007251:web:948c94b1f3ffed2f530de6",
+            measurementId: "G-FX01DMZFGW"
+        };
+
+        const DEFAULT_ADMIN_PIN = "8888"; // รหัส PIN เริ่มต้นของแอดมิน (สามารถกดเปลี่ยนได้ในหน้าแอดมิน)
+        let currentAdminPin = DEFAULT_ADMIN_PIN;
+        // กำหนดปิดรับข้อเสนอ: วันศุกร์ที่ 11 ธันวาคม 2569 เวลา 23:59:59 (+07:00)
+        const DEADLINE_TIMESTAMP = new Date("2026-12-11T23:59:59+07:00").getTime();
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nayaiam-ny-2570';
         let db = null;
         let auth = null;
         let currentUser = null;
         let useOfflineFallback = false;
 
-        let currentPhase = 1;
-        let phaseEndTime = Date.now() + (2 * 24 * 60 * 60 * 1000);
         let themeGroups = [];
+        let allSubmissions = []; // Confidential: contains fullName & department (visible ONLY in Admin Panel)
+        let isForceClosedByAdmin = false;
         let isAdminUnlocked = sessionStorage.getItem(`ny_admin_${appId}`) === 'true';
-        const ADMIN_PIN = "1234";
 
-        let votedGroupIdMemory = null;
+        let mySubmissionRecord = null;
         let likedGroupIdsMemory = [];
 
-        // Colorful Card Accent Palettes
-        const CARD_ACCENTS = [
-            { border: 'border-pink-200', badge: 'bg-pink-100 text-pink-700', iconBg: 'bg-pink-100', bar: 'from-pink-500 to-rose-500' },
-            { border: 'border-cyan-200', badge: 'bg-cyan-100 text-cyan-700', iconBg: 'bg-cyan-100', bar: 'from-cyan-500 to-teal-500' },
-            { border: 'border-amber-200', badge: 'bg-amber-100 text-amber-800', iconBg: 'bg-amber-100', bar: 'from-amber-400 to-orange-500' },
-            { border: 'border-purple-200', badge: 'bg-purple-100 text-purple-700', iconBg: 'bg-purple-100', bar: 'from-purple-500 to-indigo-500' },
-            { border: 'border-emerald-200', badge: 'bg-emerald-100 text-emerald-700', iconBg: 'bg-emerald-100', bar: 'from-emerald-400 to-teal-500' },
-            { border: 'border-orange-200', badge: 'bg-orange-100 text-orange-700', iconBg: 'bg-orange-100', bar: 'from-orange-500 to-pink-500' }
-        ];
-
-        // Predefined Smart Dictionary for instant keyword matching + AI fallback
-        const KEYWORD_CLUSTERS = [
+        // =========================================================================
+        // 2. OUTFIT VISUALS & AI GROUPING DICTIONARY
+        // =========================================================================
+        const OUTFIT_INSPIRATIONS = [
             {
                 name: "ชุดนอนไม่ได้นอน / Pajama Party",
                 emoji: "🛌",
+                image: "https://images.unsplash.com/photo-1616627561839-074385245ff6?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "ชุดนอนลายการ์ตูน ชุดคลุมอาบน้ำ ผ้าปิดตา ถือหมอนข้างหรือตุ๊กตาคู่ใจ สไตล์คนเพิ่งลงเวรดึก!",
                 keywords: ["ชุดนอน", "pajama", "pajamas", "ชุดอยู่บ้าน", "ชุดนอนไม่ได้นอน", "หมอน", "ผ้าห่ม", "ง่วง", "ลงเวร"]
-            },
-            {
-                name: "ย้อนยุค 90s / Retro วินเทจ",
-                emoji: "📼",
-                keywords: ["ย้อนยุค", "90s", "90", "80s", "วินเทจ", "vintage", "retro", "ดิสโก้", "disco", "งานวัด", "โก๋หลังวัง"]
-            },
-            {
-                name: "ซูเปอร์ฮีโร่ & ตัวการ์ตูน",
-                emoji: "🦸",
-                keywords: ["ฮีโร่", "hero", "superhero", "ซูเปอร์ฮีโร่", "การ์ตูน", "อนิเมะ", "anime", "คอสเพลย์", "cosplay", "มาร์เวล", "marvel", "ดิสนีย์", "disney"]
             },
             {
                 name: "คัลเลอร์ฟูลคาร์นิวัล / สดใสหลากสี",
                 emoji: "🎪",
+                image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "มิกซ์แอนด์แมตช์เสื้อผ้าสีจี๊ดจ๊าด แว่นตาแฟนซี วิกผมสีรุ้ง หรือพร็อพขนนกจัดเต็มแบบคาร์นิวัล",
                 keywords: ["คัลเลอร์ฟูล", "colorful", "หลากสี", "สีสัน", "คาร์นิวัล", "carnival", "สายรุ้ง", "rainbow", "นีออน", "neon", "ปาร์ตี้สีสัน"]
+            },
+            {
+                name: "ย้อนยุค 90s / Retro วินเทจ",
+                emoji: "📼",
+                image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "เสื้อเชิ้ตลายวินเทจ กางเกงยีนส์ขาบาน แว่นกันแดดกรอบสี หรือชุดงานวัดย้อนยุคสุดคลาสสิก",
+                keywords: ["ย้อนยุค", "90s", "90", "80s", "วินเทจ", "vintage", "retro", "ดิสโก้", "disco", "งานวัด", "โก๋หลังวัง"]
+            },
+            {
+                name: "ซูเปอร์ฮีโร่กู้ชีพ & ตัวการ์ตูน",
+                emoji: "🦸",
+                image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "เสื้อยืดโลโก้ฮีโร่ ผ้าคลุมไหล่ หน้ากาก หรือคอสเพลย์ตัวละครการ์ตูน/อนิเมะเรื่องโปรด",
+                keywords: ["ฮีโร่", "hero", "superhero", "ซูเปอร์ฮีโร่", "การ์ตูน", "อนิเมะ", "anime", "คอสเพลย์", "cosplay", "มาร์เวล", "marvel", "ดิสนีย์", "disney"]
             },
             {
                 name: "ชุดนักเรียน / ย้อนวัยใส",
                 emoji: "🎒",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "ชุดนักเรียน ม.ปลาย ชุดพละ เสื้อกาวน์นักเรียน ถักเปียผูกโบว์ สะพายกระเป๋านักเรียนย้อนวัย",
                 keywords: ["นักเรียน", "นักศึกษา", "มัธยม", "ชุดพละ", "เนตรนารี", "ลูกเสือ", "วัยใส", "school"]
             },
             {
                 name: "ฮาวาย / ทะเลซัมเมอร์",
                 emoji: "🌺",
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                outfitTip: "เสื้อเชิ้ตลายดอกสีสดใส พวงมาลัยดอกไม้ หมวกสาน แว่นกันแดด รับลมทะเลส่งท้ายปี",
                 keywords: ["ฮาวาย", "hawaii", "ทะเล", "ซัมเมอร์", "summer", "ลายดอก", "ชายหาด", "beach"]
-            },
-            {
-                name: "อาชีพในฝัน (ที่ไม่ใช่สายแพทย์!)",
-                emoji: "👩‍🚀",
-                keywords: ["อาชีพ", "นักบิน", "แอร์โฮสเตส", "ตำรวจ", "เชฟ", "นักร้อง", "ไอดอล", "ซุปตาร์", "ดารา"]
             }
         ];
 
-        // ==========================================
-        // 2. INITIALIZE FIREBASE & AUTH
-        // ==========================================
+        const DEFAULT_PARTY_IMAGE = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80";
+
+        function resolveOutfitVisuals(textOrName) {
+            const lower = (textOrName || '').toLowerCase();
+            for (const item of OUTFIT_INSPIRATIONS) {
+                if (item.keywords.some(k => lower.includes(k)) || lower.includes(item.name.toLowerCase())) {
+                    return { image: item.image, outfitTip: item.outfitTip, emoji: item.emoji };
+                }
+            }
+            return {
+                image: DEFAULT_PARTY_IMAGE,
+                outfitTip: "แต่งกายจัดเต็มตามคอนเซปต์ธีมนี้ เพิ่มพร็อพเก๋ๆ ถ่ายรูปสวยแน่นอน!",
+                emoji: "🎊"
+            };
+        }
+
+        // =========================================================================
+        // 3. INITIALIZE FIREBASE & AUTHENTICATION (WITH INSTANT FALLBACK MODE)
+        // =========================================================================
         async function initApp() {
             lucide.createIcons();
             startCountdownTimer();
-            updateAdminLockUI();
+            updateAdminUI();
+
+            // ปลดล็อกปุ่มและโหลดข้อมูลสำรองทันทีเพื่อไม่ให้หน้าเว็บค้างรอเครือข่าย
+            loadLocalFallbackState();
+            renderAll();
 
             try {
-                if (typeof __firebase_config !== 'undefined') {
-                    const firebaseConfig = JSON.parse(__firebase_config);
+                let firebaseConfig = null;
+                if (CUSTOM_FIREBASE_CONFIG && typeof CUSTOM_FIREBASE_CONFIG === 'object' && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.apiKey.trim() !== "") {
+                    firebaseConfig = CUSTOM_FIREBASE_CONFIG;
+                } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                }
+
+                if (firebaseConfig && firebaseConfig.apiKey) {
                     const app = initializeApp(firebaseConfig);
                     db = getFirestore(app);
                     auth = getAuth(app);
@@ -554,17 +653,60 @@
                     }
 
                     currentUser = auth.currentUser;
+                    useOfflineFallback = false;
                     updateConnectionStatus("ออนไลน์ • ซิงก์ผลโหวต รพ.นายายอาม Real-time", "emerald");
                     setupRealtimeListeners();
                 } else {
-                    throw new Error("No Firebase config found, running in Memory Demo Mode.");
+                    useOfflineFallback = true;
+                    updateConnectionStatus("พร้อมใช้งาน (โหมดจัดเก็บข้อมูลบนเบราว์เซอร์)", "emerald");
+                    renderAll();
                 }
             } catch (error) {
-                console.warn("Switching to In-Memory Demo mode:", error);
+                console.warn("Running in Browser LocalStorage Fallback Mode:", error);
                 useOfflineFallback = true;
-                updateConnectionStatus("โหมดทดลองใช้งาน (In-Memory)", "amber");
+                updateConnectionStatus("พร้อมใช้งาน (โหมดจัดเก็บข้อมูลบนเบราว์เซอร์)", "emerald");
+                loadLocalFallbackState();
+                renderAll();
+            }
+        }
+
+        function loadLocalFallbackState() {
+            try {
+                const savedGroups = localStorage.getItem(`ny_groups_v2_${appId}`);
+                const savedSubs = localStorage.getItem(`ny_subs_v2_${appId}`);
+                const savedMySub = localStorage.getItem(`ny_mysub_v2_${appId}`);
+                const savedLikes = localStorage.getItem(`ny_likes_v2_${appId}`);
+                const savedClosed = localStorage.getItem(`ny_closed_v2_${appId}`);
+                const savedPin = localStorage.getItem(`ny_pin_v2_${appId}`);
+
+                themeGroups = savedGroups ? JSON.parse(savedGroups) : getDefaultMockGroups();
+                allSubmissions = savedSubs ? JSON.parse(savedSubs) : getDefaultMockSubmissions();
+                mySubmissionRecord = savedMySub ? JSON.parse(savedMySub) : null;
+                likedGroupIdsMemory = savedLikes ? JSON.parse(savedLikes) : [];
+                isForceClosedByAdmin = savedClosed === 'true';
+                if (savedPin && /^\d{4}$/.test(savedPin)) {
+                    currentAdminPin = savedPin;
+                }
+            } catch (e) {
                 themeGroups = getDefaultMockGroups();
-                renderAllViews();
+                allSubmissions = getDefaultMockSubmissions();
+            }
+        }
+
+        function saveLocalFallbackState() {
+            try {
+                localStorage.setItem(`ny_groups_v2_${appId}`, JSON.stringify(themeGroups));
+                localStorage.setItem(`ny_subs_v2_${appId}`, JSON.stringify(allSubmissions));
+                if (mySubmissionRecord) {
+                    localStorage.setItem(`ny_mysub_v2_${appId}`, JSON.stringify(mySubmissionRecord));
+                } else {
+                    localStorage.removeItem(`ny_mysub_v2_${appId}`);
+                }
+                localStorage.setItem(`ny_likes_v2_${appId}`, JSON.stringify(likedGroupIdsMemory));
+                localStorage.setItem(`ny_closed_v2_${appId}`, String(isForceClosedByAdmin));
+                localStorage.setItem(`ny_pin_v2_${appId}`, currentAdminPin);
+            } catch (e) {
+                console.warn("LocalStorage save error:", e);
             }
         }
 
@@ -579,70 +721,74 @@
             }
         }
 
-        // ==========================================
-        // 3. FIRESTORE REAL-TIME LISTENERS
-        // ==========================================
+        // =========================================================================
+        // 4. FIRESTORE REAL-TIME LISTENERS
+        // =========================================================================
         function setupRealtimeListeners() {
             if (!db || !currentUser) return;
 
-            const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
-            onSnapshot(settingsDocRef, async (docSnap) => {
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    const prevPhase = currentPhase;
-                    currentPhase = data.phase || 1;
-                    if (data.endTime) phaseEndTime = data.endTime;
-                    if (prevPhase !== currentPhase) {
-                        showToast(currentPhase === 2 ? "🔥 เปิดโหวตรอบตัดสิน Top 5 แล้ว!" : "💡 กลับเข้าสู่รอบที่ 1: เสนอไอเดียธีม", "info");
+            const metaDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
+            onSnapshot(metaDocRef, async (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    isForceClosedByAdmin = Boolean(data.isForceClosed);
+                    if (data.adminPin && /^\d{4}$/.test(String(data.adminPin))) {
+                        currentAdminPin = String(data.adminPin);
                     }
-                    renderAllViews();
+                    renderAll();
                 } else {
-                    await setDoc(settingsDocRef, {
-                        phase: 1,
-                        endTime: Date.now() + (2 * 24 * 60 * 60 * 1000)
-                    });
+                    await setDoc(metaDocRef, { isForceClosed: false, adminPin: DEFAULT_ADMIN_PIN });
                 }
-            }, (err) => {
-                console.error("Settings listener error:", err);
             });
 
             const groupsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'theme_groups');
             onSnapshot(groupsColRef, (snapshot) => {
                 const groups = [];
-                snapshot.forEach((doc) => {
-                    groups.push({ id: doc.id, ...doc.data() });
-                });
+                snapshot.forEach((d) => groups.push({ id: d.id, ...d.data() }));
                 themeGroups = groups;
-                renderAllViews();
-            }, (err) => {
-                console.error("Groups listener error:", err);
+                renderAll();
             });
 
-            const userVoteDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
-            onSnapshot(userVoteDocRef, (docSnap) => {
-                if (docSnap.exists()) {
-                    const uData = docSnap.data();
-                    votedGroupIdMemory = uData.votedGroupId || null;
+            const subsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions');
+            onSnapshot(subsColRef, (snapshot) => {
+                const subs = [];
+                snapshot.forEach((d) => subs.push({ id: d.id, ...d.data() }));
+                allSubmissions = subs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderAll();
+            });
+
+            const userPartRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
+            onSnapshot(userPartRef, (snap) => {
+                if (snap.exists()) {
+                    const uData = snap.data();
+                    mySubmissionRecord = uData.submission || null;
                     likedGroupIdsMemory = uData.likedGroupIds || [];
-                } else {
-                    votedGroupIdMemory = null;
-                    likedGroupIdsMemory = [];
                 }
-                renderAllViews();
-            }, (err) => {
-                console.error("User participation listener error:", err);
+                renderAll();
             });
         }
 
-        // ==========================================
-        // 4. SMART AUTO-GROUPING ENGINE (AI + DICTIONARY)
-        // ==========================================
+        // =========================================================================
+        // 5. AI GROUPING & USER SUBMISSION (1 PERSON = 1 OPINION)
+        // =========================================================================
+        window.toggleOtherDeptInput = function() {
+            const select = document.getElementById('proposer-department');
+            const otherInput = document.getElementById('proposer-department-other');
+            if (select.value === 'อื่นๆ') {
+                otherInput.classList.remove('hidden');
+                otherInput.required = true;
+                otherInput.focus();
+            } else {
+                otherInput.classList.add('hidden');
+                otherInput.required = false;
+            }
+        };
+
         async function classifyThemeIdea(rawIdea) {
             const cleanInput = rawIdea.trim().toLowerCase();
 
-            // 1. Check existing active groups first
             for (const grp of themeGroups) {
-                const grpNameLower = grp.name.toLowerCase();
+                const grpNameLower = (grp.name || '').toLowerCase();
                 if (grpNameLower.includes(cleanInput) || cleanInput.includes(grpNameLower)) {
                     return { matchedGroupId: grp.id, groupName: grp.name, emoji: grp.emoji || '🎉', isNew: false };
                 }
@@ -651,160 +797,161 @@
                 }
             }
 
-            // 2. Check predefined dictionary clusters
-            for (const dict of KEYWORD_CLUSTERS) {
+            for (const dict of OUTFIT_INSPIRATIONS) {
                 if (dict.keywords.some(k => cleanInput.includes(k))) {
                     const existingGroup = themeGroups.find(g => g.name === dict.name);
                     if (existingGroup) {
-                        return { matchedGroupId: existingGroup.id, groupName: existingGroup.name, emoji: existingGroup.emoji, isNew: false };
-                    }
-                    return { matchedGroupId: null, groupName: dict.name, emoji: dict.emoji, isNew: true };
-                }
-            }
-
-            // 3. Try Gemini AI Semantic Grouping
-            try {
-                const existingList = themeGroups.map(g => ({ id: g.id, name: g.name, keywords: g.keywords || [] }));
-                const prompt = `คุณคือระบบจัดกลุ่มธีมงานปาร์ตี้ปีใหม่ของโรงพยาบาลนายายอาม
-ไอเดียใหม่ที่เสนอเข้ามา: "${rawIdea}"
-รายการกลุ่มธีมที่มีอยู่แล้ว: ${JSON.stringify(existingList)}
-
-หากไอเดียใหม่มีความหมายใกล้เคียงหรือแต่งตัวแนวเดียวกับกลุ่มที่มีอยู่แล้ว ให้คืนค่า matchedGroupId เป็น id ของกลุ่มนั้น
-หากเป็นแนวคิดใหม่ที่ไม่ซ้ำกับกลุ่มเดิม ให้ตั้งชื่อกลุ่มภาษาไทยที่กระชับ สนุก เข้าใจง่าย พร้อมเลือกอิโมจิ 1 ตัว
-ตอบเป็น JSON เท่านั้นตามรูปแบบ:
-{"matchedGroupId": "id หรือ null", "groupName": "ชื่อกลุ่มธีม", "emoji": "🎉"}`;
-
-                const apiKey = "";
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }],
-                        generationConfig: { responseMimeType: "application/json" }
-                    })
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (text) {
-                        const parsed = JSON.parse(text);
-                        const validMatch = parsed.matchedGroupId && themeGroups.some(g => g.id === parsed.matchedGroupId);
                         return {
-                            matchedGroupId: validMatch ? parsed.matchedGroupId : null,
-                            groupName: parsed.groupName || rawIdea.trim(),
-                            emoji: parsed.emoji || '🎊',
-                            isNew: !validMatch
+                            matchedGroupId: existingGroup.id,
+                            groupName: existingGroup.name,
+                            emoji: existingGroup.emoji,
+                            image: existingGroup.image || dict.image,
+                            outfitTip: existingGroup.outfitTip || dict.outfitTip,
+                            isNew: false
                         };
                     }
+                    return {
+                        matchedGroupId: null,
+                        groupName: dict.name,
+                        emoji: dict.emoji,
+                        image: dict.image,
+                        outfitTip: dict.outfitTip,
+                        isNew: true
+                    };
                 }
-            } catch (e) {
-                console.warn("AI classification fallback used:", e);
             }
 
-            // 4. Fallback: Create clean new group
-            const randomEmojis = ['🎊', '✨', '🎭', '🕺', '💃', '🪩', '🌈', '🎈'];
-            const emoji = randomEmojis[Math.floor(Math.random() * randomEmojis.length)];
+            const visuals = resolveOutfitVisuals(rawIdea);
             return {
                 matchedGroupId: null,
                 groupName: rawIdea.trim(),
-                emoji: emoji,
+                emoji: visuals.emoji,
+                image: visuals.image,
+                outfitTip: visuals.outfitTip,
                 isNew: true
             };
         }
 
-        // ==========================================
-        // 5. USER ACTIONS (SUBMIT, LIKE, VOTE)
-        // ==========================================
         window.handleIdeaSubmit = async function(e) {
             e.preventDefault();
-            const nameInput = document.getElementById('proposer-name');
-            const themeInput = document.getElementById('theme-input');
+            if (isSurveyClosed()) {
+                showToast("หมดเขตรับข้อเสนอธีมแล้ว (ปิดรับวันที่ 11 ธ.ค. 2569)", "error");
+                return;
+            }
+            if (mySubmissionRecord) {
+                showToast("คุณได้ใช้สิทธิ์ส่งข้อเสนอธีมไปแล้ว (จำกัด 1 คน / 1 ความคิดเห็น)", "warning");
+                return;
+            }
+
+            const fullName = document.getElementById('proposer-fullname').value.trim();
+            const deptSelect = document.getElementById('proposer-department').value;
+            const deptOther = document.getElementById('proposer-department-other').value.trim();
+            const department = deptSelect === 'อื่นๆ' ? (deptOther || 'อื่นๆ') : deptSelect;
+            const rawIdea = document.getElementById('theme-input').value.trim();
             const submitBtn = document.getElementById('submit-idea-btn');
 
-            const rawIdea = themeInput.value.trim();
-            const author = nameInput.value.trim() || "ชาว รพ.นายายอาม";
-
-            if (!rawIdea) return;
+            if (!fullName || !department || !rawIdea) {
+                showToast("กรุณากรอกชื่อ-นามสกุล กลุ่มงาน และชื่อธีมให้ครบถ้วน", "warning");
+                return;
+            }
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>AI กำลังจัดกลุ่ม...</span>`;
+            submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>AI กำลังจัดกลุ่มธีม...</span>`;
             lucide.createIcons();
 
             try {
                 const classification = await classifyThemeIdea(rawIdea);
-                const newSubmission = {
-                    text: rawIdea,
-                    author: author,
-                    timestamp: Date.now()
-                };
+                const timestamp = Date.now();
+                let assignedGroupId = classification.matchedGroupId;
 
-                if (useOfflineFallback) {
-                    if (classification.matchedGroupId) {
-                        const grp = themeGroups.find(g => g.id === classification.matchedGroupId);
+                if (useOfflineFallback || !db || !currentUser) {
+                    if (assignedGroupId) {
+                        const grp = themeGroups.find(g => g.id === assignedGroupId);
                         if (grp) {
-                            grp.submissions.push(newSubmission);
+                            grp.proposerCount = (grp.proposerCount || 0) + 1;
+                            if (!grp.keywords) grp.keywords = [];
                             if (!grp.keywords.includes(rawIdea)) grp.keywords.push(rawIdea);
-                            grp.score = grp.submissions.length + (grp.likes || 0);
+                            grp.score = grp.proposerCount + (grp.likes || 0);
                         }
                     } else {
+                        assignedGroupId = 'grp_' + timestamp;
                         themeGroups.push({
-                            id: 'grp_' + Date.now(),
+                            id: assignedGroupId,
                             name: classification.groupName,
                             emoji: classification.emoji,
+                            image: classification.image,
+                            outfitTip: classification.outfitTip,
                             keywords: [rawIdea],
-                            submissions: [newSubmission],
+                            proposerCount: 1,
                             likes: 0,
-                            finalVotes: 0,
                             score: 1
                         });
                     }
-                    renderAllViews();
+
+                    const subObj = {
+                        id: 'sub_' + timestamp,
+                        fullName,
+                        department,
+                        rawIdea,
+                        groupId: assignedGroupId,
+                        groupName: classification.groupName,
+                        timestamp
+                    };
+                    allSubmissions.unshift(subObj);
+                    mySubmissionRecord = subObj;
+                    saveLocalFallbackState();
+                    renderAll();
                 } else {
-                    if (!currentUser) return;
-                    if (classification.matchedGroupId) {
-                        const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', classification.matchedGroupId);
-                        const grp = themeGroups.find(g => g.id === classification.matchedGroupId);
-                        const updatedSubmissions = [...(grp.submissions || []), newSubmission];
-                        const updatedKeywords = Array.from(new Set([...(grp.keywords || []), rawIdea]));
+                    if (assignedGroupId) {
+                        const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', assignedGroupId);
+                        const grp = themeGroups.find(g => g.id === assignedGroupId);
+                        const newProposerCount = (grp?.proposerCount || 0) + 1;
+                        const updatedKeywords = Array.from(new Set([...(grp?.keywords || []), rawIdea]));
                         await updateDoc(grpRef, {
-                            submissions: updatedSubmissions,
+                            proposerCount: newProposerCount,
                             keywords: updatedKeywords,
-                            score: updatedSubmissions.length + (grp.likes || 0)
+                            score: newProposerCount + (grp?.likes || 0)
                         });
                     } else {
                         const groupsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'theme_groups');
-                        await addDoc(groupsColRef, {
+                        const docRef = await addDoc(groupsColRef, {
                             name: classification.groupName,
                             emoji: classification.emoji,
+                            image: classification.image,
+                            outfitTip: classification.outfitTip,
                             keywords: [rawIdea],
-                            submissions: [newSubmission],
+                            proposerCount: 1,
                             likes: 0,
-                            finalVotes: 0,
                             score: 1,
-                            createdAt: Date.now()
+                            createdAt: timestamp
                         });
+                        assignedGroupId = docRef.id;
                     }
+
+                    const subPayload = {
+                        fullName,
+                        department,
+                        rawIdea,
+                        groupId: assignedGroupId,
+                        groupName: classification.groupName,
+                        timestamp
+                    };
+                    const subsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions');
+                    await addDoc(subsColRef, subPayload);
+
+                    const userPartRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
+                    await setDoc(userPartRef, { submission: subPayload }, { merge: true });
+                    mySubmissionRecord = subPayload;
                 }
 
-                const feedbackBox = document.getElementById('ai-grouping-feedback');
-                const feedbackText = document.getElementById('ai-feedback-text');
-                feedbackBox.classList.remove('hidden');
-
-                if (!classification.isNew) {
-                    feedbackText.innerHTML = `✨ <strong>AI จัดกลุ่มให้อัตโนมัติ!</strong> ไอเดีย <em>"${escapeHTML(rawIdea)}"</em> ถูกนำไปรวมเข้ากับกลุ่ม <strong>${classification.emoji} ${escapeHTML(classification.groupName)}</strong> เพื่อช่วยเพิ่มพลังคะแนนโหวตให้กลุ่มนี้แล้ว!`;
-                } else {
-                    feedbackText.innerHTML = `🆕 <strong>สร้างกลุ่มธีมใหม่สำเร็จ!</strong> เปิดกลุ่ม <strong>${classification.emoji} ${escapeHTML(classification.groupName)}</strong> เรียบร้อย ชวนเพื่อนๆ ในแผนกมากดหัวใจสนับสนุนได้เลย!`;
-                }
-
-                themeInput.value = '';
-                showToast("บันทึกและจัดกลุ่มไอเดียเรียบร้อย! 🎉", "success");
+                triggerCelebration();
+                showToast(`ส่งข้อเสนอสำเร็จ! จัดเข้ากลุ่ม "${classification.groupName}" เรียบร้อย 🎉`, "success");
             } catch (err) {
-                console.error("Submit error:", err);
-                showToast("เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่", "error");
+                console.error("Submission error:", err);
+                showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่", "error");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> <span>ส่งไอเดีย + จัดกลุ่ม</span>`;
+                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> <span>ส่งข้อเสนอธีม</span>`;
                 lucide.createIcons();
             }
         };
@@ -823,70 +970,29 @@
             if (!grp) return;
 
             const newLikes = Math.max(0, (grp.likes || 0) + delta);
-            const newScore = (grp.submissions?.length || 0) + newLikes;
+            const newScore = (grp.proposerCount || 0) + newLikes;
 
-            if (useOfflineFallback) {
+            if (useOfflineFallback || !db || !currentUser) {
                 grp.likes = newLikes;
                 grp.score = newScore;
-                renderAllViews();
-            } else if (currentUser) {
+                saveLocalFallbackState();
+                renderAll();
+            } else {
                 const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', groupId);
                 await updateDoc(grpRef, { likes: newLikes, score: newScore });
 
-                const userVoteDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
-                await setDoc(userVoteDocRef, { likedGroupIds: likedGroupIdsMemory }, { merge: true });
+                const userPartRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
+                await setDoc(userPartRef, { likedGroupIds: likedGroupIdsMemory }, { merge: true });
             }
         };
 
-        window.castFinalVote = async function(groupId) {
-            if (votedGroupIdMemory) {
-                showToast("คุณได้ใช้สิทธิ์โหวตในรอบตัดสินไปแล้ว!", "warning");
-                return;
-            }
-
-            const grp = themeGroups.find(g => g.id === groupId);
-            if (!grp) return;
-
-            votedGroupIdMemory = groupId;
-            const newVotes = (grp.finalVotes || 0) + 1;
-
-            if (useOfflineFallback) {
-                grp.finalVotes = newVotes;
-                renderPhase2();
-            } else if (currentUser) {
-                const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', groupId);
-                await updateDoc(grpRef, { finalVotes: newVotes });
-
-                const userVoteDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
-                await setDoc(userVoteDocRef, { votedGroupId: groupId }, { merge: true });
-            }
-
-            triggerCelebration();
-            showToast(`โหวตให้ "${grp.name}" สำเร็จ! 🎉`, "success");
-            renderPhase2();
-        };
-
-        // ==========================================
-        // 6. ADMIN CONTROLS & SHARE LINK
-        // ==========================================
-        window.copyShareLink = function() {
-            const url = window.location.href;
-            const tempInput = document.createElement('input');
-            tempInput.value = url;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast("คัดลอกลิงก์โหวตเรียบร้อย! ส่งเข้ากลุ่ม LINE รพ.นายายอาม ได้เลย 📋", "success");
-            } catch (err) {
-                showToast("ไม่สามารถคัดลอกอัตโนมัติ กรุณาคัดลอก URL ด้านบนเบราว์เซอร์", "warning");
-            }
-            document.body.removeChild(tempInput);
-        };
-
+        // =========================================================================
+        // 6. ADMIN CONTROLS & SECURITY (PIN = 8888 DEFAULT, CHANGEABLE)
+        // =========================================================================
         window.handleAdminButtonClick = function() {
             if (isAdminUnlocked) {
-                toggleAdminPanel();
+                const panel = document.getElementById('admin-panel');
+                panel.classList.toggle('hidden');
             } else {
                 const modal = document.getElementById('pin-modal');
                 const input = document.getElementById('admin-pin-input');
@@ -906,21 +1012,74 @@
         window.verifyAdminPin = function(e) {
             e.preventDefault();
             const input = document.getElementById('admin-pin-input');
-            if (input.value.trim() === ADMIN_PIN) {
+            if (input.value.trim() === currentAdminPin) {
                 isAdminUnlocked = true;
                 sessionStorage.setItem(`ny_admin_${appId}`, 'true');
                 closePinModal();
-                updateAdminLockUI();
-                toggleAdminPanel(true);
-                showToast("ปลดล็อกโหมดผู้จัดงานสำเร็จ! 🔓", "success");
+                updateAdminUI();
+                document.getElementById('admin-panel').classList.remove('hidden');
+                renderAll();
+                showToast("เข้าสู่ระบบแอดมินสำเร็จ! 🔓", "success");
             } else {
-                showToast("รหัส PIN ไม่ถูกต้อง (รหัสเริ่มต้นคือ 1234)", "error");
+                showToast("รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง", "error");
                 input.value = '';
                 input.focus();
             }
         };
 
-        function updateAdminLockUI() {
+        window.logoutAdmin = function() {
+            isAdminUnlocked = false;
+            sessionStorage.removeItem(`ny_admin_${appId}`);
+            updateAdminUI();
+            document.getElementById('admin-panel').classList.add('hidden');
+            renderAll();
+            showToast("ล็อกหน้าแอดมินเรียบร้อยแล้ว 🔒", "info");
+        };
+
+        window.openChangePinModal = function() {
+            if (!isAdminUnlocked) return;
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('confirm-new-pin-input').value = '';
+            const modal = document.getElementById('change-pin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('new-pin-input').focus(), 100);
+        };
+
+        window.closeChangePinModal = function() {
+            const modal = document.getElementById('change-pin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.saveNewAdminPin = async function(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const p1 = document.getElementById('new-pin-input').value.trim();
+            const p2 = document.getElementById('confirm-new-pin-input').value.trim();
+
+            if (!/^\d{4}$/.test(p1)) {
+                showToast("กรุณากรอกรหัส PIN เป็นตัวเลข 4 หลักเท่านั้น", "warning");
+                return;
+            }
+            if (p1 !== p2) {
+                showToast("รหัส PIN ทั้ง 2 ช่องไม่ตรงกัน กรุณาตรวจสอบใหม่", "error");
+                return;
+            }
+
+            currentAdminPin = p1;
+            if (useOfflineFallback || !db || !currentUser) {
+                saveLocalFallbackState();
+            } else {
+                const metaDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
+                await setDoc(metaDocRef, { adminPin: p1 }, { merge: true });
+            }
+
+            closeChangePinModal();
+            showToast("เปลี่ยนรหัสผ่าน PIN แอดมินเรียบร้อยแล้ว! 🔐", "success");
+        };
+
+        function updateAdminUI() {
             const icon = document.getElementById('admin-lock-icon');
             if (icon) {
                 icon.setAttribute('data-lucide', isAdminUnlocked ? 'unlock' : 'lock');
@@ -928,107 +1087,195 @@
             }
         }
 
-        window.toggleAdminPanel = function(forceOpen = false) {
-            const panel = document.getElementById('admin-panel');
-            const chevron = document.getElementById('admin-chevron');
-            if (forceOpen) {
-                panel.classList.remove('hidden');
-                chevron.classList.add('rotate-180');
-            } else {
-                panel.classList.toggle('hidden');
-                chevron.classList.toggle('rotate-180');
-            }
-        };
-
-        window.setDurationHours = async function(hours) {
-            const newEndTime = Date.now() + (hours * 60 * 60 * 1000);
-            phaseEndTime = newEndTime;
-            if (!useOfflineFallback && currentUser) {
-                const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
-                await setDoc(settingsDocRef, { endTime: newEndTime }, { merge: true });
-            }
-            showToast(`ตั้งเวลานับถอยหลังใหม่เป็น ${hours} ชั่วโมงเรียบร้อย`, "info");
-        };
-
-        window.deleteSingleGroup = function(groupId, groupName) {
+        window.toggleSubmissionLock = async function() {
             if (!isAdminUnlocked) return;
-            const modal = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = "ลบกลุ่มธีมนี้?";
-            document.getElementById('confirm-message').textContent = `ต้องการลบกลุ่ม "${groupName}" ออกจากรายการใช่หรือไม่?`;
-            
-            const yesBtn = document.getElementById('confirm-yes-btn');
-            yesBtn.onclick = async () => {
-                closeConfirmModal();
-                if (useOfflineFallback) {
-                    themeGroups = themeGroups.filter(g => g.id !== groupId);
-                    renderAllViews();
-                } else if (currentUser) {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', groupId));
-                }
-                showToast(`ลบกลุ่ม "${groupName}" เรียบร้อย`, "info");
-            };
+            isForceClosedByAdmin = !isForceClosedByAdmin;
+            if (useOfflineFallback || !db || !currentUser) {
+                saveLocalFallbackState();
+                renderAll();
+            } else {
+                const metaDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
+                await setDoc(metaDocRef, { isForceClosed: isForceClosedByAdmin }, { merge: true });
+            }
+            if (isForceClosedByAdmin) triggerCelebration();
+            showToast(isForceClosedByAdmin ? "ปิดรับข้อเสนอและประกาศผล Top 5 เรียบร้อย! 🎉" : "เปิดรับข้อเสนอธีมอีกครั้ง", "info");
+        };
 
+        window.openEditGroupModal = function(groupId) {
+            if (!isAdminUnlocked) return;
+            const grp = themeGroups.find(g => g.id === groupId);
+            if (!grp) return;
+            document.getElementById('edit-group-id').value = grp.id;
+            document.getElementById('edit-group-name').value = grp.name || '';
+            document.getElementById('edit-group-image').value = grp.image || resolveOutfitVisuals(grp.name).image;
+            document.getElementById('edit-group-tip').value = grp.outfitTip || resolveOutfitVisuals(grp.name).outfitTip;
+
+            const modal = document.getElementById('edit-group-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         };
 
-        window.setSurveyPhase = async function(phaseNum) {
-            currentPhase = phaseNum;
-            if (useOfflineFallback) {
-                renderAllViews();
-            } else if (currentUser) {
-                const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'survey_meta', 'config');
-                await setDoc(settingsDocRef, { phase: phaseNum }, { merge: true });
-            }
-            showToast(phaseNum === 1 ? "สลับเข้าสู่รอบที่ 1: เสนอไอเดีย & จัดกลุ่ม" : "สลับเข้าสู่รอบที่ 2: โหวตตัดสิน Top 5", "info");
+        window.closeEditGroupModal = function() {
+            const modal = document.getElementById('edit-group-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         };
 
-        window.resetLocalVote = async function() {
-            votedGroupIdMemory = null;
-            if (!useOfflineFallback && currentUser) {
-                const userVoteDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
-                await setDoc(userVoteDocRef, { votedGroupId: null }, { merge: true });
+        window.saveGroupEdit = async function(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const id = document.getElementById('edit-group-id').value;
+            const name = document.getElementById('edit-group-name').value.trim();
+            const image = document.getElementById('edit-group-image').value.trim();
+            const outfitTip = document.getElementById('edit-group-tip').value.trim();
+
+            if (useOfflineFallback || !db || !currentUser) {
+                const grp = themeGroups.find(g => g.id === id);
+                if (grp) {
+                    grp.name = name;
+                    grp.image = image;
+                    grp.outfitTip = outfitTip;
+                }
+                saveLocalFallbackState();
+                renderAll();
+            } else {
+                const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', id);
+                await updateDoc(grpRef, { name, image, outfitTip });
             }
-            renderPhase2();
-            showToast("รีเซ็ตสิทธิ์การโหวตบนอุปกรณ์นี้แล้ว สามารถโหวตใหม่ได้", "info");
+            closeEditGroupModal();
+            showToast("อัปเดตรูปภาพและรายละเอียดธีมเรียบร้อย!", "success");
+        };
+
+        window.deleteSingleSubmission = function(subId, fullName) {
+            if (!isAdminUnlocked) return;
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = "ลบรายชื่อผู้เสนอ?";
+            document.getElementById('confirm-message').textContent = `ต้องการลบข้อมูลของ "${fullName}" ออกจากระบบใช่หรือไม่?`;
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = async () => {
+                closeConfirmModal();
+                const targetSub = allSubmissions.find(s => s.id === subId);
+                if (useOfflineFallback || !db || !currentUser) {
+                    allSubmissions = allSubmissions.filter(s => s.id !== subId);
+                    if (targetSub && targetSub.groupId) {
+                        const grp = themeGroups.find(g => g.id === targetSub.groupId);
+                        if (grp && (grp.proposerCount || 0) > 0) {
+                            grp.proposerCount -= 1;
+                            grp.score = grp.proposerCount + (grp.likes || 0);
+                        }
+                    }
+                    saveLocalFallbackState();
+                    renderAll();
+                } else {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions', subId));
+                    if (targetSub && targetSub.groupId) {
+                        const grp = themeGroups.find(g => g.id === targetSub.groupId);
+                        if (grp && (grp.proposerCount || 0) > 0) {
+                            const newCount = grp.proposerCount - 1;
+                            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', targetSub.groupId), {
+                                proposerCount: newCount,
+                                score: newCount + (grp.likes || 0)
+                            });
+                        }
+                    }
+                }
+                showToast(`ลบรายการของ "${fullName}" เรียบร้อย`, "info");
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.exportSubmissionsCSV = function() {
+            if (!isAdminUnlocked) return;
+            if (allSubmissions.length === 0) {
+                showToast("ยังไม่มีข้อมูลรายชื่อสำหรับดาวน์โหลด", "warning");
+                return;
+            }
+            const headers = ["ลำดับ", "ชื่อ-นามสกุล", "กลุ่มงาน", "ธีมที่เสนอ", "กลุ่มธีม (AI)", "วันเวลาที่ส่ง"];
+            const rows = allSubmissions.map((s, idx) => {
+                const dateStr = s.timestamp ? new Date(s.timestamp).toLocaleString('th-TH') : '-';
+                return [
+                    idx + 1,
+                    `"${(s.fullName || '').replace(/"/g, '""')}"`,
+                    `"${(s.department || '').replace(/"/g, '""')}"`,
+                    `"${(s.rawIdea || '').replace(/"/g, '""')}"`,
+                    `"${(s.groupName || '').replace(/"/g, '""')}"`,
+                    `"${dateStr}"`
+                ].join(',');
+            });
+
+            const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `รายชื่อเสนอธีมปีใหม่_รพ_นายายอาม.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("ดาวน์โหลดไฟล์ Excel (CSV) เรียบร้อย!", "success");
+        };
+
+        window.resetMyLocalSubmission = async function() {
+            mySubmissionRecord = null;
+            if (useOfflineFallback || !db || !currentUser) {
+                saveLocalFallbackState();
+                renderAll();
+            } else {
+                const userPartRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'participation', 'status');
+                await setDoc(userPartRef, { submission: null }, { merge: true });
+            }
+            showToast("รีเซ็ตสิทธิ์ส่งข้อเสนอของเครื่องนี้เรียบร้อย", "info");
         };
 
         window.seedMockData = async function() {
             const mocks = getDefaultMockGroups();
-            if (useOfflineFallback) {
+            const mockSubs = getDefaultMockSubmissions();
+            if (useOfflineFallback || !db || !currentUser) {
                 themeGroups = mocks;
-                renderAllViews();
-            } else if (currentUser) {
+                allSubmissions = mockSubs;
+                saveLocalFallbackState();
+                renderAll();
+            } else {
                 const groupsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'theme_groups');
                 for (const m of mocks) {
-                    const { id, ...dataWithoutId } = m;
-                    await addDoc(groupsColRef, dataWithoutId);
+                    const { id, ...rest } = m;
+                    await addDoc(groupsColRef, rest);
+                }
+                const subsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions');
+                for (const s of mockSubs) {
+                    const { id, ...rest } = s;
+                    await addDoc(subsColRef, rest);
                 }
             }
-            showToast("เติมข้อมูลตัวอย่างสไตล์ รพ.นายายอาม 6 กลุ่มเรียบร้อย!", "success");
+            showToast("เติมข้อมูลตัวอย่าง รพ.นายายอาม เรียบร้อย!", "success");
         };
 
         window.confirmClearAllData = function() {
             const modal = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = "ล้างข้อมูลธีมทั้งหมด?";
-            document.getElementById('confirm-message').textContent = "ข้อมูลไอเดียที่เสนอและคะแนนโหวตทั้งหมดจะถูกลบออกจากระบบอย่างถาวร";
-            
+            document.getElementById('confirm-title').textContent = "ล้างข้อมูลทั้งหมด?";
+            document.getElementById('confirm-message').textContent = "ข้อมูลกลุ่มธีม รายชื่อผู้เสนอ และคะแนนโหวตทั้งหมดจะถูกลบถาวร";
             const yesBtn = document.getElementById('confirm-yes-btn');
             yesBtn.onclick = async () => {
                 closeConfirmModal();
-                if (useOfflineFallback) {
+                if (useOfflineFallback || !db || !currentUser) {
                     themeGroups = [];
-                    renderAllViews();
-                } else if (currentUser) {
+                    allSubmissions = [];
+                    mySubmissionRecord = null;
+                    likedGroupIdsMemory = [];
+                    saveLocalFallbackState();
+                    renderAll();
+                } else {
                     for (const g of themeGroups) {
                         await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', g.id));
                     }
+                    for (const s of allSubmissions) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions', s.id));
+                    }
                 }
-                votedGroupIdMemory = null;
-                document.getElementById('ai-grouping-feedback').classList.add('hidden');
-                showToast("ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว", "info");
+                showToast("ล้างข้อมูลทั้งหมดเรียบร้อย", "info");
             };
-
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         };
@@ -1039,185 +1286,195 @@
             modal.classList.remove('flex');
         };
 
-        window.announceWinner = function() {
-            const top5 = getTop5Groups();
-            if (top5.length === 0) {
-                showToast("ยังไม่มีข้อมูลธีมสำหรับประกาศผล", "warning");
-                return;
+        window.copyShareLink = function() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("คัดลอกลิงก์โหวตเรียบร้อย! ส่งเข้ากลุ่ม LINE รพ.นายายอาม ได้เลย 📋", "success");
+            } catch (err) {
+                showToast("กรุณาคัดลอก URL จากแถบด้านบนของเบราว์เซอร์", "warning");
             }
+            document.body.removeChild(tempInput);
+        };
 
-            const sortedWinner = [...top5].sort((a, b) => {
-                if ((b.finalVotes || 0) !== (a.finalVotes || 0)) {
-                    return (b.finalVotes || 0) - (a.finalVotes || 0);
-                }
-                return (b.score || 0) - (a.score || 0);
-            })[0];
-
-            document.getElementById('winner-title').textContent = `${sortedWinner.emoji || '🏆'} ${sortedWinner.name}`;
-            document.getElementById('winner-stats').textContent = `คะแนนโหวตรอบตัดสิน ${sortedWinner.finalVotes || 0} คะแนน (จากผู้เสนอ & สนับสนุนรอบแรก ${sortedWinner.score || 0} คะแนน)`;
-            
-            const kwContainer = document.getElementById('winner-keywords');
-            kwContainer.innerHTML = (sortedWinner.keywords || []).map(k => 
-                `<span class="px-2.5 py-1 rounded-lg bg-pink-100 border border-pink-200 text-pink-700 font-semibold text-xs">${escapeHTML(k)}</span>`
-            ).join('');
-
-            const modal = document.getElementById('winner-modal');
-            const content = document.getElementById('winner-modal-content');
+        window.openImageModal = function(imageUrl, title, tip) {
+            document.getElementById('modal-outfit-img').src = imageUrl;
+            document.getElementById('modal-outfit-title').textContent = title;
+            document.getElementById('modal-outfit-tip').textContent = tip;
+            const modal = document.getElementById('image-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            setTimeout(() => {
-                content.classList.remove('scale-95', 'opacity-0');
-                content.classList.add('scale-100', 'opacity-100');
-            }, 20);
-
-            triggerCelebration();
         };
 
-        window.closeWinnerModal = function() {
-            const modal = document.getElementById('winner-modal');
-            const content = document.getElementById('winner-modal-content');
-            content.classList.add('scale-95', 'opacity-0');
-            content.classList.remove('scale-100', 'opacity-100');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 200);
+        window.closeImageModal = function() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         };
 
-        // ==========================================
+        // =========================================================================
         // 7. RENDERING VIEWS
-        // ==========================================
-        function renderAllViews() {
-            renderPhaseUI();
-            renderPhase1();
-            renderPhase2();
+        // =========================================================================
+        function isSurveyClosed() {
+            return isForceClosedByAdmin || Date.now() >= DEADLINE_TIMESTAMP;
+        }
+
+        function renderAll() {
+            renderHeaderAndFormState();
+            renderThemesGrid();
+            renderAdminTable();
             lucide.createIcons();
         }
 
-        function renderPhaseUI() {
-            const p1View = document.getElementById('phase-1-view');
-            const p2View = document.getElementById('phase-2-view');
-            const badge = document.getElementById('phase-badge');
-            const bannerTitle = document.getElementById('phase-title-banner');
-            const btn1 = document.getElementById('btn-phase-1');
-            const btn2 = document.getElementById('btn-phase-2');
+        function renderHeaderAndFormState() {
+            const closed = isSurveyClosed();
+            const statusBadge = document.getElementById('status-badge');
+            const closedBanner = document.getElementById('closed-announcement-banner');
+            const subSection = document.getElementById('submission-section');
+            const formCard = document.getElementById('idea-form-card');
+            const submittedCard = document.getElementById('already-submitted-card');
+            const toggleStatusText = document.getElementById('btn-toggle-status-text');
 
-            if (currentPhase === 1) {
-                p1View.classList.remove('hidden');
-                p2View.classList.add('hidden');
-                badge.textContent = "รอบที่ 1 / 2";
-                badge.className = "px-3 py-1 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-bold shadow-sm";
-                bannerTitle.textContent = "เปิดเสนอไอเดียอิสระ & จัดกลุ่มอัตโนมัติ";
+            if (toggleStatusText) {
+                toggleStatusText.textContent = isForceClosedByAdmin ? "เปิดรับข้อเสนออีกครั้ง" : "ปิดรับข้อเสนอ & ประกาศผล Top 5";
+            }
 
-                btn1.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-md flex items-center gap-1.5";
-                btn2.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5";
+            if (closed) {
+                statusBadge.textContent = "ปิดรับข้อเสนอแล้ว";
+                statusBadge.className = "px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold shadow-sm";
+                closedBanner.classList.remove('hidden');
+                subSection.classList.add('hidden');
             } else {
-                p1View.classList.add('hidden');
-                p2View.classList.remove('hidden');
-                badge.textContent = "รอบที่ 2 / 2 (FINAL)";
-                badge.className = "px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-pink-500 text-white text-xs font-bold animate-pulse-festive shadow-sm";
-                bannerTitle.textContent = "โหวตตัดสินรอบสุดท้าย (Top 5 ธีมยอดนิยม)";
+                statusBadge.textContent = "เปิดรับข้อเสนอ";
+                statusBadge.className = "px-3 py-1 rounded-lg bg-emerald-500 text-white text-xs font-bold shadow-sm";
+                closedBanner.classList.add('hidden');
+                subSection.classList.remove('hidden');
 
-                btn1.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-1.5";
-                btn2.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md flex items-center gap-1.5";
+                if (mySubmissionRecord) {
+                    formCard.classList.add('hidden');
+                    submittedCard.classList.remove('hidden');
+                    const summaryEl = document.getElementById('my-submitted-summary');
+                    if (summaryEl) {
+                        summaryEl.innerHTML = `คุณได้เสนอธีม <strong>"${escapeHTML(mySubmissionRecord.rawIdea)}"</strong> (จัดเข้ากลุ่ม <strong>${escapeHTML(mySubmissionRecord.groupName)}</strong>) เรียบร้อยแล้ว สามารถกดหัวใจสนับสนุนธีมที่ชอบด้านล่างได้!`;
+                    }
+                } else {
+                    formCard.classList.remove('hidden');
+                    submittedCard.classList.add('hidden');
+                }
             }
         }
 
-        function renderPhase1() {
+        function renderThemesGrid() {
             const grid = document.getElementById('groups-grid');
-            const emptyState = document.getElementById('empty-state-phase1');
+            const emptyState = document.getElementById('empty-state');
             const totalGroupsEl = document.getElementById('total-groups-count');
-            const totalIdeasEl = document.getElementById('total-ideas-count');
+            const totalProposersEl = document.getElementById('total-proposers-count');
 
-            const sortedGroups = [...themeGroups].sort((a, b) => (b.score || 0) - (a.score || 0));
+            const sorted = [...themeGroups].sort((a, b) => (b.score || 0) - (a.score || 0));
+            totalGroupsEl.textContent = sorted.length;
+            const totalPeople = sorted.reduce((sum, g) => sum + (g.proposerCount || 0), 0);
+            totalProposersEl.textContent = Math.max(totalPeople, allSubmissions.length);
 
-            totalGroupsEl.textContent = sortedGroups.length;
-            const totalIdeas = sortedGroups.reduce((sum, g) => sum + (g.submissions?.length || 0), 0);
-            totalIdeasEl.textContent = totalIdeas;
-
-            if (sortedGroups.length === 0) {
+            if (sorted.length === 0) {
                 grid.innerHTML = '';
                 emptyState.classList.remove('hidden');
                 return;
             }
-
             emptyState.classList.add('hidden');
 
-            grid.innerHTML = sortedGroups.map((group, index) => {
-                const isTop5 = index < 5;
-                const isLiked = likedGroupIdsMemory.includes(group.id);
-                const subCount = group.submissions?.length || 0;
-                const likesCount = group.likes || 0;
-                const totalScore = subCount + likesCount;
-                const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
+            grid.innerHTML = sorted.map((grp, idx) => {
+                const isTop5 = idx < 5;
+                const isLiked = likedGroupIdsMemory.includes(grp.id);
+                const proposers = grp.proposerCount || 0;
+                const likes = grp.likes || 0;
+                const totalScore = proposers + likes;
+                const fallbackVisuals = resolveOutfitVisuals(grp.name);
+                const imageUrl = grp.image || fallbackVisuals.image;
+                const outfitTip = grp.outfitTip || fallbackVisuals.outfitTip;
 
-                const keywordsHtml = (group.keywords || []).slice(0, 6).map(kw => 
-                    `<span class="inline-block px-2.5 py-0.5 rounded-lg ${accent.badge} font-medium text-[11px]">${escapeHTML(kw)}</span>`
-                ).join('');
-
-                const recentAuthors = (group.submissions || []).slice(-3).reverse().map(s => 
-                    `<div class="flex items-center justify-between text-[11px] text-slate-600 py-0.5">
-                        <span class="truncate max-w-[65%] font-medium">"${escapeHTML(s.text)}"</span>
-                        <span class="text-slate-400 shrink-0">— ${escapeHTML(s.author)}</span>
-                    </div>`
+                const keywordsHtml = (grp.keywords || []).slice(0, 6).map(kw =>
+                    `<span class="inline-block px-2 py-0.5 rounded-md bg-pink-50 text-pink-700 border border-pink-100 text-[11px] font-medium">${escapeHTML(kw)}</span>`
                 ).join('');
 
                 return `
-                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden border-2 ${accent.border}">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${accent.bar}"></div>
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between relative ${isTop5 ? 'border-amber-300 ring-2 ring-amber-400/20' : ''}">
+                    <!-- Outfit Sample Photo -->
+                    <div onclick="openImageModal('${imageUrl}', '${escapeHTML(grp.name)}', '${escapeHTML(outfitTip)}')"
+                        class="relative h-44 w-full bg-slate-100 overflow-hidden cursor-zoom-in group">
+                        <img src="${imageUrl}" alt="${escapeHTML(grp.name)}"
+                            onerror="this.onerror=null; this.src='${DEFAULT_PARTY_IMAGE}';"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
 
-                    ${isTop5 ? `
-                        <div class="absolute top-1 right-0 px-3 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[10px] font-extrabold rounded-bl-xl shadow-sm">
-                            🔥 ติด Top 5
-                        </div>
-                    ` : ''}
+                        ${isTop5 ? `
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[11px] font-extrabold shadow-md flex items-center gap-1">
+                                <span>👑 อันดับที่ ${idx + 1} (ติด Top 5)</span>
+                            </div>
+                        ` : `
+                            <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-slate-700 text-[11px] font-bold shadow">
+                                อันดับที่ ${idx + 1}
+                            </div>
+                        `}
 
-                    <div>
-                        <div class="flex items-start gap-3 mb-3 pr-14 pt-1">
-                            <div class="w-12 h-12 rounded-2xl ${accent.iconBg} flex items-center justify-center text-2xl shrink-0 shadow-inner">
-                                ${group.emoji || '🎉'}
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-800 text-base leading-snug">${escapeHTML(group.name)}</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">เสนอเข้ามา <span class="text-pink-600 font-bold">${subCount}</span> ครั้ง</p>
-                            </div>
-                        </div>
-
-                        <!-- Grouped Keywords -->
-                        <div class="mb-3">
-                            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">คำที่ถูกจัดรวมในกลุ่มนี้:</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${keywordsHtml}
-                            </div>
+                        <div class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-slate-900/55 text-white text-[10px] font-medium backdrop-blur-sm">
+                            🔍 ดูรูปชุด
                         </div>
 
-                        <!-- Recent Submissions -->
-                        <div class="bg-slate-50/90 rounded-xl p-2.5 mb-4 border border-slate-100">
-                            ${recentAuthors || '<div class="text-xs text-slate-400">ไม่มีรายการย่อย</div>'}
+                        <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-xl bg-white/95 flex items-center justify-center text-xl shadow shrink-0">
+                                ${grp.emoji || '🎉'}
+                            </span>
+                            <div class="min-w-0">
+                                <h3 class="font-extrabold text-white text-base leading-snug truncate drop-shadow">${escapeHTML(grp.name)}</h3>
+                                <p class="text-[11px] text-amber-200 font-semibold">มีผู้เสนอในกลุ่มนี้ ${proposers} คน</p>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Card Footer: Support / Like Button -->
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div class="text-xs font-medium text-slate-500">
-                            คะแนนรวม: <strong class="text-slate-800 text-sm font-extrabold">${totalScore}</strong>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <!-- Outfit Tip -->
+                            <div class="mb-3 p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/80 flex items-start gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                                <p class="text-[11px] text-amber-950 leading-relaxed">
+                                    <strong class="text-amber-800">ตัวอย่างการแต่งตัว:</strong> ${escapeHTML(outfitTip)}
+                                </p>
+                            </div>
+
+                            <!-- Anonymized Keywords (No names or departments shown publicly) -->
+                            <div class="mb-4">
+                                <div class="text-[10px] font-semibold text-slate-400 mb-1.5">ไอเดียที่ AI จัดรวมในกลุ่มนี้ (ไม่เปิดเผยชื่อผู้เสนอ):</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${keywordsHtml}
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            ${isAdminUnlocked ? `
-                                <button onclick="deleteSingleGroup('${group.id}', '${escapeHTML(group.name)}')" title="ลบกลุ่มนี้ (Admin)"
-                                    class="p-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-600 transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+
+                        <!-- Card Footer -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="text-xs text-slate-500">
+                                คะแนนรวม: <strong class="text-slate-900 text-base font-extrabold">${totalScore}</strong>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                ${isAdminUnlocked ? `
+                                    <button onclick="openEditGroupModal('${grp.id}')" title="เปลี่ยนรูปตัวอย่างชุด (Admin)"
+                                        class="p-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 transition">
+                                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="toggleLikeGroup('${grp.id}')"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm ${
+                                        isLiked
+                                        ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white'
+                                        : 'bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200'
+                                    }">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-white text-white' : 'text-pink-500'}"></i>
+                                    <span>โหวตชอบ (${likes})</span>
                                 </button>
-                            ` : ''}
-                            <button onclick="toggleLikeGroup('${group.id}')" 
-                                class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm ${
-                                    isLiked 
-                                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white' 
-                                    : 'bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200'
-                                }">
-                                <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-white text-white' : 'text-pink-500'}"></i>
-                                <span>สนับสนุน (${likesCount})</span>
-                            </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1225,182 +1482,116 @@
             }).join('');
         }
 
-        function getTop5Groups() {
-            return [...themeGroups]
-                .sort((a, b) => (b.score || 0) - (a.score || 0))
-                .slice(0, 5);
-        }
+        function renderAdminTable() {
+            if (!isAdminUnlocked) return;
+            const tbody = document.getElementById('admin-submissions-tbody');
+            const countEl = document.getElementById('admin-sub-count');
+            const searchQuery = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
 
-        function renderPhase2() {
-            const container = document.getElementById('top5-voting-list');
-            const totalVotesEl = document.getElementById('total-final-votes');
-            const votedBanner = document.getElementById('already-voted-banner');
-            const votedNameEl = document.getElementById('user-voted-theme-name');
+            const filtered = allSubmissions.filter(s => {
+                if (!searchQuery) return true;
+                return (s.fullName || '').toLowerCase().includes(searchQuery) ||
+                       (s.department || '').toLowerCase().includes(searchQuery) ||
+                       (s.rawIdea || '').toLowerCase().includes(searchQuery) ||
+                       (s.groupName || '').toLowerCase().includes(searchQuery);
+            });
 
-            const top5 = getTop5Groups();
-            const totalFinalVotes = top5.reduce((sum, g) => sum + (g.finalVotes || 0), 0);
-            totalVotesEl.textContent = totalFinalVotes;
+            countEl.textContent = allSubmissions.length;
 
-            if (votedGroupIdMemory) {
-                const chosen = themeGroups.find(g => g.id === votedGroupIdMemory);
-                votedBanner.classList.remove('hidden');
-                votedNameEl.textContent = `ธีมที่คุณโหวต: ${chosen ? chosen.emoji + ' ' + chosen.name : 'บันทึกเรียบร้อยแล้ว'}`;
-            } else {
-                votedBanner.classList.add('hidden');
-            }
-
-            if (top5.length === 0) {
-                container.innerHTML = `
-                    <div class="glass-panel rounded-2xl p-8 text-center text-slate-500">
-                        ยังไม่มีข้อมูลธีมจากรอบที่ 1 กรุณากลับไปรอบที่ 1 เพื่อเพิ่มข้อมูลหรือเติมข้อมูลตัวอย่าง
-                    </div>`;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">ไม่พบข้อมูลรายการ</td></tr>`;
                 return;
             }
 
-            const leaderboard = [...top5].sort((a, b) => (b.finalVotes || 0) - (a.finalVotes || 0));
-
-            container.innerHTML = leaderboard.map((group, idx) => {
-                const votes = group.finalVotes || 0;
-                const percent = totalFinalVotes > 0 ? Math.round((votes / totalFinalVotes) * 100) : 0;
-                const isMyChoice = votedGroupIdMemory === group.id;
-                const isLeading = idx === 0 && votes > 0;
-                const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
-
+            tbody.innerHTML = filtered.map((s, idx) => {
+                const timeStr = s.timestamp ? new Date(s.timestamp).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-';
                 return `
-                <div class="glass-card rounded-2xl p-5 sm:p-6 relative overflow-hidden ${isMyChoice ? 'border-2 border-pink-500 bg-pink-50/40' : 'border-2 ' + accent.border}">
-                    <!-- Progress Bar Background Fill -->
-                    <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-pink-500/10 via-amber-400/10 to-cyan-400/10 transition-all duration-700 pointer-events-none" style="width: ${percent}%"></div>
-
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-start sm:items-center gap-4">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${accent.iconBg} flex items-center justify-center text-2xl sm:text-3xl shrink-0 relative shadow-inner">
-                                ${group.emoji || '🎉'}
-                                ${isLeading ? '<span class="absolute -top-2 -left-2 text-lg drop-shadow">👑</span>' : ''}
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">${escapeHTML(group.name)}</h3>
-                                    ${isMyChoice ? '<span class="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[11px] font-bold shadow-sm">✓ คุณเลือกธีมนี้</span>' : ''}
-                                </div>
-                                <p class="text-xs text-slate-500 mt-1">
-                                    ไอเดียที่รวมอยู่: <span class="font-medium text-slate-700">${(group.keywords || []).slice(0, 4).map(k => escapeHTML(k)).join(', ')}</span>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                            <div class="text-left sm:text-right">
-                                <div class="text-xl sm:text-2xl font-extrabold text-pink-600">${percent}%</div>
-                                <div class="text-xs font-medium text-slate-500">${votes} คะแนนโหวต</div>
-                            </div>
-
-                            <button onclick="castFinalVote('${group.id}')" ${votedGroupIdMemory ? 'disabled' : ''}
-                                class="px-5 py-3 rounded-xl font-bold text-sm transition transform active:scale-95 shrink-0 ${
-                                    isMyChoice 
-                                        ? 'bg-emerald-500 text-white shadow-md cursor-default'
-                                        : votedGroupIdMemory 
-                                            ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                                            : 'bg-gradient-to-r from-pink-500 via-orange-500 to-amber-500 hover:from-pink-600 hover:to-amber-600 text-white shadow-lg shadow-pink-500/25'
-                                }">
-                                ${isMyChoice ? 'โหวตแล้ว ✓' : votedGroupIdMemory ? 'ปิดโหวต' : 'โหวตธีมนี้'}
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Slim Progress Bar -->
-                    <div class="relative z-10 w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-4">
-                        <div class="h-full bg-gradient-to-r ${accent.bar} rounded-full transition-all duration-700" style="width: ${percent}%"></div>
-                    </div>
-                </div>
+                <tr class="hover:bg-purple-50/40 transition">
+                    <td class="py-2.5 px-3 text-slate-500 font-medium">${idx + 1}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHTML(s.fullName)}</td>
+                    <td class="py-2.5 px-3 text-purple-700 font-medium">${escapeHTML(s.department)}</td>
+                    <td class="py-2.5 px-3 text-slate-700">"${escapeHTML(s.rawIdea)}"</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-pink-100 text-pink-800 font-semibold">${escapeHTML(s.groupName)}</span></td>
+                    <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">${timeStr}</td>
+                    <td class="py-2.5 px-3 text-center">
+                        <button onclick="deleteSingleSubmission('${s.id}', '${escapeHTML(s.fullName)}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="ลบรายการนี้">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </td>
+                </tr>
                 `;
             }).join('');
         }
 
-        // ==========================================
-        // 8. UTILITIES & MOCK DATA (NAYAIAM HOSPITAL)
-        // ==========================================
+        // =========================================================================
+        // 8. DEFAULT MOCK DATA & UTILITIES
+        // =========================================================================
         function getDefaultMockGroups() {
             return [
                 {
                     id: "mock_1",
                     name: "ชุดนอนไม่ได้นอน / Pajama Party",
                     emoji: "🛌",
-                    keywords: ["ชุดนอนไม่ได้นอน (เวรดึก)", "Pajamas", "ชุดอยู่บ้าน", "หมอนผ้าห่มพร้อม"],
-                    submissions: [
-                        { text: "ชุดนอนไม่ได้นอน (เวรดึก)", author: "พี่นุ่น (ER)", timestamp: Date.now() - 50000 },
-                        { text: "Pajamas", author: "หมอเคน (OPD)", timestamp: Date.now() - 40000 },
-                        { text: "ชุดอยู่บ้าน", author: "แพรว (เภสัช)", timestamp: Date.now() - 30000 },
-                        { text: "หมอนผ้าห่มพร้อม", author: "บอส (IT)", timestamp: Date.now() - 20000 }
-                    ],
-                    likes: 6,
-                    finalVotes: 5,
-                    score: 10
+                    image: OUTFIT_INSPIRATIONS[0].image,
+                    outfitTip: OUTFIT_INSPIRATIONS[0].outfitTip,
+                    keywords: ["ชุดนอนไม่ได้นอน (เวรดึก)", "Pajamas", "ชุดอยู่บ้าน"],
+                    proposerCount: 3,
+                    likes: 5,
+                    score: 8
                 },
                 {
                     id: "mock_2",
                     name: "คัลเลอร์ฟูลคาร์นิวัล / สดใสหลากสี",
                     emoji: "🎪",
-                    keywords: ["คัลเลอร์ฟูลคาร์นิวัล", "เสื้อสีจี๊ดจ๊าด", "สายรุ้งปาร์ตี้"],
-                    submissions: [
-                        { text: "คัลเลอร์ฟูลคาร์นิวัล", author: "พี่เอ๋ (IPD)", timestamp: Date.now() - 45000 },
-                        { text: "เสื้อสีจี๊ดจ๊าด", author: "มายด์ (LAB)", timestamp: Date.now() - 35000 },
-                        { text: "สายรุ้งปาร์ตี้", author: "ต้น (ทันตกรรม)", timestamp: Date.now() - 15000 }
-                    ],
-                    likes: 5,
-                    finalVotes: 4,
-                    score: 8
+                    image: OUTFIT_INSPIRATIONS[1].image,
+                    outfitTip: OUTFIT_INSPIRATIONS[1].outfitTip,
+                    keywords: ["คัลเลอร์ฟูลคาร์นิวัล", "เสื้อสีจี๊ดจ๊าด"],
+                    proposerCount: 2,
+                    likes: 4,
+                    score: 6
                 },
                 {
                     id: "mock_3",
                     name: "ย้อนยุค 90s / Retro วินเทจ",
                     emoji: "📼",
-                    keywords: ["ย้อนยุค 90s", "งานวัดวินเทจ", "ดิสโก้"],
-                    submissions: [
-                        { text: "ย้อนยุค 90s", author: "พี่เอก (การเงิน)", timestamp: Date.now() - 38000 },
-                        { text: "งานวัดวินเทจ", author: "กิ๊ฟ (บริหาร)", timestamp: Date.now() - 12000 }
-                    ],
-                    likes: 4,
-                    finalVotes: 3,
-                    score: 6
+                    image: OUTFIT_INSPIRATIONS[2].image,
+                    outfitTip: OUTFIT_INSPIRATIONS[2].outfitTip,
+                    keywords: ["ย้อนยุค 90s", "งานวัดวินเทจ"],
+                    proposerCount: 2,
+                    likes: 3,
+                    score: 5
                 },
                 {
                     id: "mock_4",
                     name: "ซูเปอร์ฮีโร่กู้ชีพ & ตัวการ์ตูน",
                     emoji: "🦸",
-                    keywords: ["ซูเปอร์ฮีโร่กู้ชีพ", "คอสเพลย์อนิเมะ"],
-                    submissions: [
-                        { text: "ซูเปอร์ฮีโร่กู้ชีพ", author: "เจมส์ (กู้ชีพ/EMS)", timestamp: Date.now() - 29000 },
-                        { text: "คอสเพลย์อนิเมะ", author: "พลอย (กายภาพ)", timestamp: Date.now() - 10000 }
-                    ],
+                    image: OUTFIT_INSPIRATIONS[3].image,
+                    outfitTip: OUTFIT_INSPIRATIONS[3].outfitTip,
+                    keywords: ["ซูเปอร์ฮีโร่กู้ชีพ"],
+                    proposerCount: 1,
                     likes: 3,
-                    finalVotes: 2,
-                    score: 5
+                    score: 4
                 },
                 {
                     id: "mock_5",
                     name: "ชุดนักเรียน / ย้อนวัยใส",
                     emoji: "🎒",
-                    keywords: ["ชุดนักเรียน", "ชุดพละมัธยม"],
-                    submissions: [
-                        { text: "ชุดนักเรียน", author: "ส้ม (เวชระเบียน)", timestamp: Date.now() - 22000 },
-                        { text: "ชุดพละมัธยม", author: "นัท (X-Ray)", timestamp: Date.now() - 9000 }
-                    ],
+                    image: OUTFIT_INSPIRATIONS[4].image,
+                    outfitTip: OUTFIT_INSPIRATIONS[4].outfitTip,
+                    keywords: ["ชุดนักเรียนย้อนวัย"],
+                    proposerCount: 1,
                     likes: 2,
-                    finalVotes: 1,
-                    score: 4
-                },
-                {
-                    id: "mock_6",
-                    name: "ฮาวาย / ทะเลซัมเมอร์",
-                    emoji: "🌺",
-                    keywords: ["เสื้อลายดอกฮาวาย"],
-                    submissions: [
-                        { text: "เสื้อลายดอกฮาวาย", author: "มิ้นท์ (โภชนาการ)", timestamp: Date.now() - 5000 }
-                    ],
-                    likes: 2,
-                    finalVotes: 0,
                     score: 3
                 }
+            ];
+        }
+
+        function getDefaultMockSubmissions() {
+            return [
+                { id: "s1", fullName: "น.ส.สุภาพร ใจดี (ตัวอย่าง)", department: "กลุ่มงานอุบัติเหตุและฉุกเฉิน (ER)", rawIdea: "ชุดนอนไม่ได้นอน (เวรดึก)", groupId: "mock_1", groupName: "ชุดนอนไม่ได้นอน / Pajama Party", timestamp: Date.now() - 3600000 },
+                { id: "s2", fullName: "นายธนากร รักงาน (ตัวอย่าง)", department: "กลุ่มงานเภสัชกรรมและคุ้มครองผู้บริโภค", rawIdea: "Pajamas", groupId: "mock_1", groupName: "ชุดนอนไม่ได้นอน / Pajama Party", timestamp: Date.now() - 3200000 },
+                { id: "s3", fullName: "น.ส.กัญญา สดใส (ตัวอย่าง)", department: "กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)", rawIdea: "คัลเลอร์ฟูลคาร์นิวัล", groupId: "mock_2", groupName: "คัลเลอร์ฟูลคาร์นิวัล / สดใสหลากสี", timestamp: Date.now() - 2800000 },
+                { id: "s4", fullName: "นายวิชัย มั่นคง (ตัวอย่าง)", department: "กลุ่มงานบริหารทั่วไป", rawIdea: "ย้อนยุค 90s", groupId: "mock_3", groupName: "ย้อนยุค 90s / Retro วินเทจ", timestamp: Date.now() - 2400000 }
             ];
         }
 
@@ -1408,21 +1599,23 @@
             const display = document.getElementById('countdown-display');
             setInterval(() => {
                 const now = Date.now();
-                let diff = Math.max(0, phaseEndTime - now);
-                
+                let diff = Math.max(0, DEADLINE_TIMESTAMP - now);
+                if (diff === 0) {
+                    display.textContent = "ครบกำหนดปิดรับข้อเสนอแล้ว";
+                    return;
+                }
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 diff %= (1000 * 60 * 60 * 24);
                 const hours = Math.floor(diff / (1000 * 60 * 60));
                 diff %= (1000 * 60 * 60);
                 const minutes = Math.floor(diff / (1000 * 60));
                 const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
                 const pad = (n) => String(n).padStart(2, '0');
                 display.textContent = `${days} วัน ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
             }, 1000);
         }
 
-        window.triggerCelebration = function() {
+        function triggerCelebration() {
             if (typeof confetti === 'function') {
                 confetti({
                     particleCount: 100,
@@ -1431,27 +1624,21 @@
                     colors: ['#ec4899', '#f97316', '#eab308', '#10b981', '#06b6d4', '#8b5cf6']
                 });
             }
-        };
+        }
 
         function showToast(message, type = "info") {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            
             const colors = {
                 success: "bg-emerald-600 border-emerald-400 text-white",
                 error: "bg-rose-600 border-rose-400 text-white",
                 warning: "bg-amber-500 border-amber-300 text-white",
                 info: "bg-purple-600 border-purple-400 text-white"
             };
-
             toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
             toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
-
             container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('opacity-0', '-translate-y-2');
                 setTimeout(() => toast.remove(), 300);
