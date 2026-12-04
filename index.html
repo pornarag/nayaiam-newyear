@@ -433,6 +433,7 @@
                         <select id="proposer-department" onchange="toggleOtherDeptInput()" required
                             class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-800 focus:outline-none focus:border-purple-400 focus:bg-white transition text-sm">
                             <option value="" disabled selected>-- เลือกกลุ่มงานของคุณ --</option>
+                            <option value="กลุ่มงานการพยาบาล">กลุ่มงานการพยาบาล </option>
                             <option value="กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)">กลุ่มงานการพยาบาลผู้ป่วยนอก (OPD)</option>
                             <option value="กลุ่มงานการพยาบาลผู้ป่วยใน (IPD)">กลุ่มงานการพยาบาลผู้ป่วยใน (IPD)</option>
                             <option value="กลุ่มงานอุบัติเหตุและฉุกเฉิน (ER)">กลุ่มงานอุบัติเหตุและฉุกเฉิน (ER)</option>
@@ -442,11 +443,12 @@
                             <option value="กลุ่มงานเทคนิคการแพทย์ (LAB)">กลุ่มงานเทคนิคการแพทย์ (LAB)</option>
                             <option value="กลุ่มงานรังสีวิทยา (X-Ray)">กลุ่มงานรังสีวิทยา (X-Ray)</option>
                             <option value="กลุ่มงานทันตกรรม">กลุ่มงานทันตกรรม</option>
-                            <option value="กลุ่มงานเวชปฏิบัติครอบครัวและชุมชน">กลุ่มงานเวชปฏิบัติครอบครัวและชุมชน</option>
+                            <option value="กลุ่มงานเวชกรรมฟื้นฟู">กลุ่มงานเวชกรรมฟื้นฟู</option>
                             <option value="กลุ่มงานบริการด้านปฐมภูมิและองค์รวม">กลุ่มงานบริการด้านปฐมภูมิและองค์รวม</option>
-                            <option value="กลุ่มงานการแพทย์แผนไทยและกายภาพบำบัด">กลุ่มงานการแพทย์แผนไทยและกายภาพบำบัด</option>
+                            <option value="กลุ่มงานการแพทย์แผนไทยและการแพทย์แผนไทย">กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก</option>
                             <option value="กลุ่มงานโภชนศาสตร์">กลุ่มงานโภชนศาสตร์</option>
-                            <option value="กลุ่มงานประกันสุขภาพ ยุทธศาสตร์และสารสนเทศ">กลุ่มงานประกันสุขภาพ ยุทธศาสตร์และสารสนเทศ</option>
+                            <option value="กลุ่มงานประกันสุขภาพ ยุทธศาสตร์">กลุ่มงานประกันสุขภาพ ยุทธศาสตร์</option>
+                            <option value="กลุ่มงานสุขภาพดิจิทัล">กลุ่มงานสุขภาพดิจิทัล</option>
                             <option value="กลุ่มงานบริหารทั่วไป">กลุ่มงานบริหารทั่วไป</option>
                             <option value="อื่นๆ">อื่นๆ (โปรดระบุ...)</option>
                         </select>
@@ -1650,9 +1652,9 @@
                     image: OUTFIT_INSPIRATIONS[0].image,
                     outfitTip: OUTFIT_INSPIRATIONS[0].outfitTip,
                     keywords: ["ชุดนอนไม่ได้นอน (เวรดึก)", "Pajamas", "ชุดอยู่บ้าน"],
-                    proposerCount: 3,
-                    likes: 5,
-                    score: 8
+                    proposerCount: 0,
+                    likes: 0,
+                    score: 0
                 },
                 {
                     id: "mock_2",
@@ -1661,9 +1663,9 @@
                     image: OUTFIT_INSPIRATIONS[1].image,
                     outfitTip: OUTFIT_INSPIRATIONS[1].outfitTip,
                     keywords: ["คัลเลอร์ฟูลคาร์นิวัล", "เสื้อสีจี๊ดจ๊าด"],
-                    proposerCount: 2,
-                    likes: 4,
-                    score: 6
+                    proposerCount: 0,
+                    likes: 0,
+                    score: 0
                 },
                 {
                     id: "mock_3",
@@ -1672,9 +1674,9 @@
                     image: OUTFIT_INSPIRATIONS[2].image,
                     outfitTip: OUTFIT_INSPIRATIONS[2].outfitTip,
                     keywords: ["ย้อนยุค 90s", "งานวัดวินเทจ"],
-                    proposerCount: 2,
-                    likes: 3,
-                    score: 5
+                    proposerCount: 0,
+                    likes: 0,
+                    score: 0
                 },
                 {
                     id: "mock_4",
@@ -1683,9 +1685,9 @@
                     image: OUTFIT_INSPIRATIONS[3].image,
                     outfitTip: OUTFIT_INSPIRATIONS[3].outfitTip,
                     keywords: ["ซูเปอร์ฮีโร่กู้ชีพ"],
-                    proposerCount: 1,
-                    likes: 3,
-                    score: 4
+                    proposerCount: 0,
+                    likes: 0,
+                    score: 0
                 },
                 {
                     id: "mock_5",
@@ -1694,9 +1696,9 @@
                     image: OUTFIT_INSPIRATIONS[4].image,
                     outfitTip: OUTFIT_INSPIRATIONS[4].outfitTip,
                     keywords: ["ชุดนักเรียนย้อนวัย"],
-                    proposerCount: 1,
-                    likes: 2,
-                    score: 3
+                    proposerCount: 0,
+                    likes: 0,
+                    score: 0
                 }
             ];
         }
