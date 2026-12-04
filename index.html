@@ -159,28 +159,51 @@
 
     <!-- Edit Group / Custom Image Modal (Admin Only) -->
     <div id="edit-group-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-2xl">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-2xl max-h-[90vh] overflow-y-auto">
             <h3 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
                 <i data-lucide="image-plus" class="w-5 h-5 text-pink-500"></i> แก้ไขชื่อธีมและรูปตัวอย่างชุด
             </h3>
-            <p class="text-xs text-slate-500 mb-4">แอดมินสามารถเปลี่ยนชื่อกลุ่มธีม หรือวางลิงก์รูปภาพตัวอย่างชุดใหม่ได้</p>
+            <p class="text-xs text-slate-500 mb-4">เลือกอัปโหลดรูปจากเครื่องโดยตรง หรือวางลิงก์รูปภาพ (URL) ก็ได้</p>
             <form onsubmit="saveGroupEdit(event)" class="space-y-3.5">
                 <input type="hidden" id="edit-group-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อกลุ่มธีม</label>
                     <input type="text" id="edit-group-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
                 </div>
+
+                <!-- Live Image Preview -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">ลิงก์รูปภาพตัวอย่างชุด (Image URL)</label>
-                    <input type="url" id="edit-group-image" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ตัวอย่างรูปภาพที่จะแสดง</label>
+                    <div class="relative h-36 w-full rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center">
+                        <img id="edit-group-preview" src="" alt="ตัวอย่างรูปภาพ" class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/600x300/fce7f3/be185d?text=ไม่สามารถโหลดรูปจากลิงก์นี้ได้';">
+                    </div>
                 </div>
+
+                <!-- Option 1: Upload Image from Device -->
+                <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+                    <label class="block text-xs font-bold text-purple-800 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> วิธีที่ 1: เลือกรูปภาพจากเครื่องของคุณ (แนะนำ)
+                    </label>
+                    <input type="file" id="edit-group-file" accept="image/*" onchange="handleLocalImageUpload(event)"
+                        class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer">
+                    <p class="text-[10px] text-purple-600 mt-1">ระบบจะย่อขนาดให้อัตโนมัติเพื่อให้โหลดเร็วและบันทึกลงฐานข้อมูลได้ทันที</p>
+                </div>
+
+                <!-- Option 2: Paste Direct Image URL -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">วิธีที่ 2: หรือวางลิงก์รูปภาพโดยตรง (Direct URL)</label>
+                    <input type="text" id="edit-group-image" oninput="updateEditImagePreview(this.value)" placeholder="https://... (ต้องลงท้ายด้วย .jpg หรือ .png)"
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-pink-500">
+                </div>
+
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">คำแนะนำการแต่งตัว</label>
                     <input type="text" id="edit-group-tip" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-pink-500">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeEditGroupModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">ยกเลิก</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-bold shadow">บันทึกการแก้ไข</button>
+                    <button type="submit" id="btn-save-group-edit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm font-bold shadow">บันทึกการแก้ไข</button>
                 </div>
             </form>
         </div>
@@ -1105,14 +1128,106 @@
             if (!isAdminUnlocked) return;
             const grp = themeGroups.find(g => g.id === groupId);
             if (!grp) return;
+            const currentImg = grp.image || resolveOutfitVisuals(grp.name).image;
             document.getElementById('edit-group-id').value = grp.id;
             document.getElementById('edit-group-name').value = grp.name || '';
-            document.getElementById('edit-group-image').value = grp.image || resolveOutfitVisuals(grp.name).image;
+            document.getElementById('edit-group-image').value = currentImg;
+            document.getElementById('edit-group-preview').src = currentImg;
+            document.getElementById('edit-group-file').value = '';
             document.getElementById('edit-group-tip').value = grp.outfitTip || resolveOutfitVisuals(grp.name).outfitTip;
 
             const modal = document.getElementById('edit-group-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            lucide.createIcons();
+        };
+
+        window.updateEditImagePreview = function(url) {
+            const trimmed = (url || '').trim();
+            if (trimmed) {
+                document.getElementById('edit-group-preview').src = trimmed;
+            }
+        };
+
+        window.handleLocalImageUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // ย่อขนาดรูปภาพไม่ให้เกิน 700px เพื่อไม่ให้เกินขนาดจำกัด 1MB ของ Firestore
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 700;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('edit-group-image').value = compressedDataUrl;
+                    document.getElementById('edit-group-preview').src = compressedDataUrl;
+                    showToast("โหลดและย่อขนาดรูปจากเครื่องเรียบร้อย กด 'บันทึกการแก้ไข' ได้เลย!", "info");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.closeEditGroupModal = function() {
+            const modal = document.getElementById('edit-group-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.saveGroupEdit = async function(e) {
+            e.preventDefault();
+            if (!isAdminUnlocked) return;
+            const id = document.getElementById('edit-group-id').value;
+            const name = document.getElementById('edit-group-name').value.trim();
+            const image = document.getElementById('edit-group-image').value.trim();
+            const outfitTip = document.getElementById('edit-group-tip').value.trim();
+            const saveBtn = document.getElementById('btn-save-group-edit');
+
+            if (!image) {
+                showToast("กรุณาเลือกรูปภาพหรือใส่ลิงก์รูปภาพ", "warning");
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = "กำลังบันทึก...";
+
+            try {
+                if (useOfflineFallback || !db || !currentUser) {
+                    const grp = themeGroups.find(g => g.id === id);
+                    if (grp) {
+                        grp.name = name;
+                        grp.image = image;
+                        grp.outfitTip = outfitTip;
+                    }
+                    saveLocalFallbackState();
+                    renderAll();
+                } else {
+                    const grpRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', id);
+                    await updateDoc(grpRef, { name, image, outfitTip });
+                }
+                closeEditGroupModal();
+                showToast("อัปเดตรูปภาพและรายละเอียดธีมเรียบร้อย! 🎉", "success");
+            } catch (err) {
+                console.error("Save group edit error:", err);
+                showToast("บันทึกไม่สำเร็จ กรุณาตรวจสอบสิทธิ์ Firestore หรือใช้รูปขนาดเล็กลง", "error");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = "บันทึกการแก้ไข";
+            }
         };
 
         window.closeEditGroupModal = function() {
