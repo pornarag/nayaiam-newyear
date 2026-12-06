@@ -209,6 +209,30 @@
         </div>
     </div>
 
+    <!-- Merge Duplicate Groups Modal (Admin Only) -->
+<div id="merge-groups-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-2xl">
+        <h3 class="text-lg font-bold text-slate-800 mb-1 flex items-center gap-2">
+            <i data-lucide="git-merge" class="w-5 h-5 text-purple-600"></i> รวมกลุ่มธีมที่ซ้ำกันเข้าด้วยกัน
+        </h3>
+        <p class="text-xs text-slate-500 mb-4">คะแนนโหวต จำนวนผู้เสนอ และรายชื่อในตารางแอดมินจะถูกนำไปรวมกับกลุ่มหลักโดยอัตโนมัติ</p>
+        <form onsubmit="executeMergeGroups(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-rose-600 mb-1">1. เลือกกลุ่มย่อยที่ต้องการยุบรวม (ต้นทาง)</label>
+                <select id="merge-source-select" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none focus:border-purple-500"></select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-emerald-600 mb-1">2. เลือกกลุ่มหลักที่ต้องการให้ไปรวมอยู่ด้วย (ปลายทาง)</label>
+                <select id="merge-target-select" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none focus:border-purple-500"></select>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeMergeGroupsModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">ยกเลิก</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 text-white text-xs font-bold shadow">ยืนยันการรวมกลุ่ม</button>
+            </div>
+        </form>
+    </div>
+</div>
+    
     <!-- Custom Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-2xl">
@@ -271,7 +295,10 @@
                 </div>
 
                 <!-- Quick Admin Tools -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <button onclick="openMergeGroupsModal()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition">
+                    <i data-lucide="git-merge" class="w-4 h-4"></i> รวมกลุ่มธีมที่ซ้ำกัน
+                    </button>
                     <button onclick="exportSubmissionsCSV()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                         <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดรายชื่อ (Excel/CSV)
                     </button>
@@ -810,52 +837,66 @@
         };
 
         async function classifyThemeIdea(rawIdea) {
-            const cleanInput = rawIdea.trim().toLowerCase();
+    const stripPrefix = (str) => (str || '').trim().toLowerCase().replace(/^(ธีม|ชุด|แต่งตัว|แต่งกาย)\s*/g, '').trim();
+    const cleanInput = rawIdea.trim().toLowerCase();
+    const coreInput = stripPrefix(rawIdea);
 
-            for (const grp of themeGroups) {
-                const grpNameLower = (grp.name || '').toLowerCase();
-                if (grpNameLower.includes(cleanInput) || cleanInput.includes(grpNameLower)) {
-                    return { matchedGroupId: grp.id, groupName: grp.name, emoji: grp.emoji || '🎉', isNew: false };
-                }
-                if (grp.keywords && grp.keywords.some(k => k.toLowerCase() === cleanInput || cleanInput.includes(k.toLowerCase()))) {
-                    return { matchedGroupId: grp.id, groupName: grp.name, emoji: grp.emoji || '🎉', isNew: false };
-                }
+    for (const grp of themeGroups) {
+        const grpNameLower = (grp.name || '').toLowerCase();
+        const grpCore = stripPrefix(grp.name);
+        if (
+            grpNameLower.includes(cleanInput) ||
+            cleanInput.includes(grpNameLower) ||
+            (coreInput && grpCore && (grpCore.includes(coreInput) || coreInput.includes(grpCore)))
+        ) {
+            return { matchedGroupId: grp.id, groupName: grp.name, emoji: grp.emoji || '🎉', isNew: false };
+        }
+        if (grp.keywords && grp.keywords.some(k => {
+            const kLower = k.toLowerCase();
+            const kCore = stripPrefix(k);
+            return kLower === cleanInput || cleanInput.includes(kLower) || (coreInput && kCore && (kCore === coreInput || coreInput.includes(kCore)));
+        })) {
+            return { matchedGroupId: grp.id, groupName: grp.name, emoji: grp.emoji || '🎉', isNew: false };
+        }
+    }
+
+    for (const dict of OUTFIT_INSPIRATIONS) {
+        if (dict.keywords.some(k => cleanInput.includes(k) || coreInput.includes(k))) {
+            const existingGroup = themeGroups.find(g =>
+                g.name === dict.name ||
+                dict.keywords.some(k => (g.name || '').toLowerCase().includes(k))
+            );
+            if (existingGroup) {
+                return {
+                    matchedGroupId: existingGroup.id,
+                    groupName: existingGroup.name,
+                    emoji: existingGroup.emoji,
+                    image: existingGroup.image || dict.image,
+                    outfitTip: existingGroup.outfitTip || dict.outfitTip,
+                    isNew: false
+                };
             }
-
-            for (const dict of OUTFIT_INSPIRATIONS) {
-                if (dict.keywords.some(k => cleanInput.includes(k))) {
-                    const existingGroup = themeGroups.find(g => g.name === dict.name);
-                    if (existingGroup) {
-                        return {
-                            matchedGroupId: existingGroup.id,
-                            groupName: existingGroup.name,
-                            emoji: existingGroup.emoji,
-                            image: existingGroup.image || dict.image,
-                            outfitTip: existingGroup.outfitTip || dict.outfitTip,
-                            isNew: false
-                        };
-                    }
-                    return {
-                        matchedGroupId: null,
-                        groupName: dict.name,
-                        emoji: dict.emoji,
-                        image: dict.image,
-                        outfitTip: dict.outfitTip,
-                        isNew: true
-                    };
-                }
-            }
-
-            const visuals = resolveOutfitVisuals(rawIdea);
             return {
                 matchedGroupId: null,
-                groupName: rawIdea.trim(),
-                emoji: visuals.emoji,
-                image: visuals.image,
-                outfitTip: visuals.outfitTip,
+                groupName: dict.name,
+                emoji: dict.emoji,
+                image: dict.image,
+                outfitTip: dict.outfitTip,
                 isNew: true
             };
         }
+    }
+
+    const visuals = resolveOutfitVisuals(rawIdea);
+    return {
+        matchedGroupId: null,
+        groupName: rawIdea.trim(),
+        emoji: visuals.emoji,
+        image: visuals.image,
+        outfitTip: visuals.outfitTip,
+        isNew: true
+    };
+}
 
         window.handleIdeaSubmit = async function(e) {
             e.preventDefault();
@@ -1402,6 +1443,91 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         };
+
+        window.openMergeGroupsModal = function() {
+    if (!isAdminUnlocked) return;
+    if (themeGroups.length < 2) {
+        showToast("ต้องมีอย่างน้อย 2 กลุ่มขึ้นไปจึงจะสามารถรวมกลุ่มได้", "warning");
+        return;
+    }
+    const optionsHtml = themeGroups.map(g =>
+        `<option value="${g.id}">${escapeHTML(g.name)} (ผู้เสนอ ${g.proposerCount || 0} คน / โหวต ${g.likes || 0})</option>`
+    ).join('');
+    document.getElementById('merge-source-select').innerHTML = optionsHtml;
+    document.getElementById('merge-target-select').innerHTML = optionsHtml;
+    if (themeGroups.length >= 2) {
+        document.getElementById('merge-target-select').selectedIndex = 1;
+    }
+    const modal = document.getElementById('merge-groups-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    lucide.createIcons();
+};
+
+window.closeMergeGroupsModal = function() {
+    const modal = document.getElementById('merge-groups-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+};
+
+window.executeMergeGroups = async function(e) {
+    e.preventDefault();
+    if (!isAdminUnlocked) return;
+    const sourceId = document.getElementById('merge-source-select').value;
+    const targetId = document.getElementById('merge-target-select').value;
+
+    if (sourceId === targetId) {
+        showToast("กรุณาเลือกกลุ่มต้นทางและกลุ่มปลายทางที่ต่างกัน", "warning");
+        return;
+    }
+
+    const sourceGrp = themeGroups.find(g => g.id === sourceId);
+    const targetGrp = themeGroups.find(g => g.id === targetId);
+    if (!sourceGrp || !targetGrp) return;
+
+    const mergedProposers = (targetGrp.proposerCount || 0) + (sourceGrp.proposerCount || 0);
+    const mergedLikes = (targetGrp.likes || 0) + (sourceGrp.likes || 0);
+    const mergedKeywords = Array.from(new Set([...(targetGrp.keywords || []), ...(sourceGrp.keywords || []), sourceGrp.name]));
+
+    if (useOfflineFallback || !db || !currentUser) {
+        targetGrp.proposerCount = mergedProposers;
+        targetGrp.likes = mergedLikes;
+        targetGrp.score = mergedProposers + mergedLikes;
+        targetGrp.keywords = mergedKeywords;
+
+        allSubmissions.forEach(s => {
+            if (s.groupId === sourceId) {
+                s.groupId = targetId;
+                s.groupName = targetGrp.name;
+            }
+        });
+        themeGroups = themeGroups.filter(g => g.id !== sourceId);
+        saveLocalFallbackState();
+        renderAll();
+    } else {
+        const targetRef = doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', targetId);
+        await updateDoc(targetRef, {
+            proposerCount: mergedProposers,
+            likes: mergedLikes,
+            score: mergedProposers + mergedLikes,
+            keywords: mergedKeywords
+        });
+
+        for (const s of allSubmissions) {
+            if (s.groupId === sourceId) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'confidential_submissions', s.id), {
+                    groupId: targetId,
+                    groupName: targetGrp.name
+                });
+            }
+        }
+
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'theme_groups', sourceId));
+    }
+
+    closeMergeGroupsModal();
+    showToast(`รวมกลุ่ม "${sourceGrp.name}" เข้ากับ "${targetGrp.name}" เรียบร้อย! 🎉`, "success");
+};
 
         window.copyShareLink = function() {
             const tempInput = document.createElement('input');
